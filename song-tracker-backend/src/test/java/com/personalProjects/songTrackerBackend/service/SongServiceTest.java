@@ -1,5 +1,7 @@
 package com.personalProjects.songTrackerBackend.service;
 
+import com.personalProjects.songTrackerBackend.exceptions.SpotifyUnavailableException;
+import com.personalProjects.songTrackerBackend.exceptions.TrackNotFoundException;
 import com.personalProjects.songTrackerBackend.model.Song;
 import com.personalProjects.songTrackerBackend.model.SongSearchResult;
 import com.personalProjects.songTrackerBackend.repository.SongRepository;
@@ -77,17 +79,27 @@ class SongServiceTest {
     }
 
     @Test
-    void shouldNotSaveAnythingWhenSpotifyLookupFails() throws Exception {
+    void shouldNotSaveAnythingWhenSpotifyLookupFails() {
         when(songRepository.findBySpotifyId("spotify-a")).thenReturn(Optional.empty());
-        IOException spotifyError = new IOException("Spotify is down");
+        SpotifyUnavailableException spotifyError = new SpotifyUnavailableException(new IOException("Spotify is down"));
         when(spotifyService.getTrack("spotify-a")).thenThrow(spotifyError);
 
-        RuntimeException thrown = assertThrows(
-                RuntimeException.class,
+        SpotifyUnavailableException thrown = assertThrows(
+                SpotifyUnavailableException.class,
                 () -> songService.getOrCreateFromSpotify("spotify-a")
         );
 
-        assertSame(spotifyError, thrown.getCause());
+        assertSame(spotifyError, thrown);
+        verify(songRepository, never()).save(any());
+    }
+
+    @Test
+    void shouldNotSaveAnythingWhenTheTrackDoesNotExist() {
+        when(songRepository.findBySpotifyId("spotify-a")).thenReturn(Optional.empty());
+        when(spotifyService.getTrack("spotify-a")).thenThrow(new TrackNotFoundException("spotify-a"));
+
+        assertThrows(TrackNotFoundException.class, () -> songService.getOrCreateFromSpotify("spotify-a"));
+
         verify(songRepository, never()).save(any());
     }
 }

@@ -37,13 +37,6 @@ public class Song {
     @JsonIgnore
     List<UserSong> userSongs;
 
-    public Song(String title, String artist, String album, String imageUrl) {
-        this.title = title;
-        this.artist = artist;
-        this.album = album;
-        this.imageUrl = imageUrl;
-    }
-
     public Song(String spotifyId, String title, String artist, String album, String imageUrl) {
         this.spotifyId = spotifyId;
         this.title = title;

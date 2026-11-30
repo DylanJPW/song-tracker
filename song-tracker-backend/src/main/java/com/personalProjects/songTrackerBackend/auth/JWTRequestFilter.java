@@ -8,7 +8,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -23,11 +22,13 @@ import java.io.IOException;
 public class JWTRequestFilter extends OncePerRequestFilter {
     private static final Logger log = LoggerFactory.getLogger(JWTRequestFilter.class);
 
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
+    private final JWTUtil jwtUtil;
 
-    @Autowired
-    private JWTUtil jwtUtil;
+    public JWTRequestFilter(UserService userService, JWTUtil jwtUtil) {
+        this.userService = userService;
+        this.jwtUtil = jwtUtil;
+    }
 
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,

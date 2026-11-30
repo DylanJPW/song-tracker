@@ -16,7 +16,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
 import java.io.IOException;
-import java.lang.reflect.Field;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -28,18 +27,10 @@ public class JWTRequestFilterTest {
     private JWTUtil jwtUtil;
 
     @BeforeEach
-    void setUp() throws Exception {
-        filter = new JWTRequestFilter();
+    void setUp() {
         userService = mock(UserService.class);
         jwtUtil = mock(JWTUtil.class);
-
-        Field userServiceField = JWTRequestFilter.class.getDeclaredField("userService");
-        userServiceField.setAccessible(true);
-        userServiceField.set(filter, userService);
-
-        Field jwtUtilField = JWTRequestFilter.class.getDeclaredField("jwtUtil");
-        jwtUtilField.setAccessible(true);
-        jwtUtilField.set(filter, jwtUtil);
+        filter = new JWTRequestFilter(userService, jwtUtil);
     }
 
     @AfterEach

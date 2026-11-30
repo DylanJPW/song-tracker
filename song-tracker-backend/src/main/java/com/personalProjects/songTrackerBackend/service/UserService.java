@@ -3,7 +3,6 @@ package com.personalProjects.songTrackerBackend.service;
 import com.personalProjects.songTrackerBackend.exceptions.UsernameAlreadyExistsException;
 import com.personalProjects.songTrackerBackend.model.User;
 import com.personalProjects.songTrackerBackend.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -14,24 +13,23 @@ import java.util.Optional;
 
 @Service
 public class UserService implements UserDetailsService {
-    @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    private BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Override
     public UserDetails loadUserByUsername(String username)
             throws UsernameNotFoundException {
 
-        if (!userRepository.existsByUsername(username)) {
-            throw new UsernameNotFoundException("User not found");
-        }
-
-        Optional<User> user = userRepository.findByUsername(username);
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
         return org.springframework.security.core.userdetails.User.builder()
-                .username(username)
-                .password(user.get().getPassword())
+                .username(user.getUsername())
+                .password(user.getPassword())
                 .build();
     }
 

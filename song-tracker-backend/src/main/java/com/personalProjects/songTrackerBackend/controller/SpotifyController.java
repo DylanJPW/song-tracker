@@ -18,14 +18,14 @@ public class SpotifyController {
 
     @GetMapping("/search")
     public List<SongSearchResult> search(
-            @RequestParam String query) throws Exception {
+            @RequestParam String query) {
 
         return spotifyService.searchTracks(query);
     }
 
     @GetMapping("/tracks/{spotifyId}")
     public SongSearchResult getTrack(
-            @PathVariable String spotifyId) throws Exception {
+            @PathVariable String spotifyId) {
 
         return spotifyService.getTrack(spotifyId);
     }

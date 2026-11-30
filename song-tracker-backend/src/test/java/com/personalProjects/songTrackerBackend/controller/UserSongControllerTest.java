@@ -98,6 +98,7 @@ class UserSongControllerTest {
         user.setUsername("test");
 
         Song song = new Song(
+                "spotify-id",
                 "Test Song",
                 "Test Artist",
                 "Test Album",
