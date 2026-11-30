@@ -4,9 +4,9 @@ import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
 import * as v from "valibot";
 import { SpotifySong } from "@/api/schemas/SongSchema";
-import {
-  type UpdateUserSong,
-  type UserSong,
+import type {
+  UpdateUserSong,
+  UserSong,
 } from "@/api/schemas/UserSongSchema";
 import { getSpotifySong } from "@/api/songs";
 import { getUserSongs, saveUserSong, updateUserSong } from "@/api/userSongs";

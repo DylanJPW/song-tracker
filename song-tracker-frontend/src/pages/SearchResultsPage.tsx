@@ -1,15 +1,15 @@
-import { useSearchParams } from "react-router";
 import { useQuery } from "@tanstack/react-query";
-import { getSearchResults } from "@/api/songs";
-import type { Song } from "@/api/schemas/SongSchema";
-import { SearchBar } from "@/components/search/SearchBar";
-import { Head } from "@/components/Head";
 import { FiAlertCircle, FiSearch } from "react-icons/fi";
-import { SongList } from "@/components/songDisplay/SongList";
+import { useSearchParams } from "react-router";
+import type { Song } from "@/api/schemas/SongSchema";
+import { getSearchResults } from "@/api/songs";
+import { Head } from "@/components/Head";
+import { SearchBar } from "@/components/search/SearchBar";
 import {
   EmptyState,
   SongListSkeleton,
 } from "@/components/songDisplay/SearchStates";
+import { SongList } from "@/components/songDisplay/SongList";
 
 const FIVE_MINUTES = 5 * 60 * 1000;
 

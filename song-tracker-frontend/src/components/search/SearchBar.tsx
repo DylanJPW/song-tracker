@@ -1,8 +1,6 @@
-import { type SubmitEvent, type ChangeEvent, useRef, useState } from "react";
-import { type SetURLSearchParams } from "react-router";
-import { add, list } from "@/utils/searchHistory";
-import { useDebouncedValue } from "@/utils/useDebouncedValue";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { type ChangeEvent, type SubmitEvent, useRef, useState } from "react";
+import type { SetURLSearchParams } from "react-router";
 import { getSearchResults } from "@/api/songs";
 import {
   DEBOUNCE_MS,
@@ -11,6 +9,8 @@ import {
   MIN_QUERY_LENGTH,
 } from "@/components/search/consts";
 import { SearchSuggestions } from "@/components/search/SearchSuggestions";
+import { add, list } from "@/utils/searchHistory";
+import { useDebouncedValue } from "@/utils/useDebouncedValue";
 
 interface SearchBarProps {
   defaultValue: string;
@@ -85,10 +85,10 @@ export function SearchBar({ defaultValue, setSearchParams }: SearchBarProps) {
       </form>
       {showSuggestions && (
         <SearchSuggestions
-          showHistory={showHistory}
+          handleSuggestionClick={handleSuggestionClick}
           history={history}
           predictions={predictions}
-          handleSuggestionClick={handleSuggestionClick}
+          showHistory={showHistory}
         />
       )}
     </div>

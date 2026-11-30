@@ -17,8 +17,8 @@
 }
 
 body {
-  background-color: var(--color-page);
   color: var(--color-content);
+  background-color: var(--color-page);
 }
 
 @keyframes fade-in-up {

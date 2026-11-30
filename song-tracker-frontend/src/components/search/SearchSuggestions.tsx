@@ -1,5 +1,5 @@
-import { Link } from "react-router";
 import { FiClock, FiSearch } from "react-icons/fi";
+import { Link } from "react-router";
 import type { SpotifySong } from "@/api/schemas/SongSchema";
 import { MAX_SUGGESTIONS } from "@/components/search/consts";
 
@@ -88,13 +88,13 @@ export function SearchSuggestions({
     <div className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-lg border border-line bg-raised shadow-lg shadow-black/40">
       {showHistory ? (
         <HistorySuggestion
-          history={history}
           handleSuggestionClick={handleSuggestionClick}
+          history={history}
         />
       ) : (
         <PredictionSuggestion
-          predictions={predictions}
           handleSuggestionClick={handleSuggestionClick}
+          predictions={predictions}
         />
       )}
     </div>
