@@ -5,7 +5,6 @@ import com.personalProjects.songTrackerBackend.service.SongService;
 import com.personalProjects.songTrackerBackend.service.UserService;
 import com.personalProjects.songTrackerBackend.service.UserSongService;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -16,14 +15,18 @@ import java.util.List;
 @RequestMapping("/api/user-songs")
 public class UserSongController {
 
-    @Autowired
-    UserService userService;
+    private final UserService userService;
+    private final SongService songService;
+    private final UserSongService userSongService;
 
-    @Autowired
-    SongService songService;
-
-    @Autowired
-    UserSongService userSongService;
+    public UserSongController(
+            UserService userService,
+            SongService songService,
+            UserSongService userSongService) {
+        this.userService = userService;
+        this.songService = songService;
+        this.userSongService = userSongService;
+    }
 
     @GetMapping
     public ResponseEntity<List<UserSongDTO>> getAllSongs(Authentication authentication) {

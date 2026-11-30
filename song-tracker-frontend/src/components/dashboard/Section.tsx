@@ -11,12 +11,12 @@ export function Section({ title, emptyMessage, userSong }: SectionProps) {
   return (
     <div>
       <h2 className="font-medium">{title}</h2>
-      <hr className="border-line my-2" />
+      <hr className="my-2 border-line" />
       <div>
         {userSong ? (
           <SongItem song={userSong.song} />
         ) : (
-          <p className="text-muted text-sm">{emptyMessage}</p>
+          <p className="text-sm text-muted">{emptyMessage}</p>
         )}
       </div>
     </div>

@@ -16,7 +16,7 @@ interface StatusBadgeProps {
 export function StatusBadge({ status }: StatusBadgeProps) {
   return (
     <span
-      className={`rounded-full px-2 py-0.5 font-medium text-xs ${statusStyles[status]}`}
+      className={`rounded-full px-2 py-0.5 text-xs font-medium ${statusStyles[status]}`}
     >
       {songStatusLabels[status]}
     </span>

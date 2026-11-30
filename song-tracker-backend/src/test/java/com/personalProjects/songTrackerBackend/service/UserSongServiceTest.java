@@ -50,6 +50,7 @@ class UserSongServiceTest {
         user.setId(1L);
 
         Song song = new Song(
+                "spotify-id",
                 "Test Song",
                 "Test Artist",
                 "Test Album",
@@ -75,6 +76,7 @@ class UserSongServiceTest {
         user.setId(1L);
 
         Song song = new Song(
+                "spotify-id",
                 "Test Song",
                 "Test Artist",
                 "Test Album",
@@ -100,6 +102,7 @@ class UserSongServiceTest {
         user.setUsername("testuser");
 
         Song song = new Song(
+                "spotify-id",
                 "Test Song",
                 "Test Artist",
                 "Test Album",
@@ -319,7 +322,7 @@ class UserSongServiceTest {
         user.setId(1L);
         user.setUsername("testuser");
 
-        Song song = new Song("Test Song", "Test Artist", "Test Album", "https://test.image");
+        Song song = new Song("spotify-id", "Test Song", "Test Artist", "Test Album", "https://test.image");
 
         return new UserSong(user, song, status);
     }

@@ -8,7 +8,7 @@ interface TileProps {
 function Tile({ subtitle, value }: TileProps) {
   const songWording = value === 1 ? "Song" : "Songs";
   return (
-    <div className="flex flex-col bg-surface rounded-sm p-4">
+    <div className="flex flex-col rounded-sm bg-surface p-4">
       <div className="flex flex-row items-baseline gap-x-3">
         <p className="text-4xl sm:text-6xl">{value}</p>
         <p>{songWording}</p>

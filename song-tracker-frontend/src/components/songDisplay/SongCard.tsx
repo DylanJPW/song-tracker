@@ -62,7 +62,7 @@ export function SongCard({
         <p className="line-clamp-1 font-medium" title={title}>
           {title}
         </p>
-        <p className="line-clamp-1 text-muted text-sm" title={album}>
+        <p className="line-clamp-1 text-sm text-muted" title={album}>
           {album}
         </p>
         <p className="line-clamp-1 text-sm" title={artist}>

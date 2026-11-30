@@ -42,14 +42,14 @@ export function MySongsPage() {
     <div className="flex flex-col items-center gap-y-8 p-4">
       {songStatuses.map((status) => (
         <section className="w-full max-w-2xl" key={status}>
-          <h2 className="mb-2 flex items-baseline gap-x-2 font-bold text-lg">
+          <h2 className="mb-2 flex items-baseline gap-x-2 text-lg font-bold">
             {songStatusLabels[status]}
-            <span className="font-normal text-slate-400 text-sm">
+            <span className="text-sm font-normal text-slate-400">
               {grouped[status].length}
             </span>
           </h2>
           {grouped[status].length === 0 ? (
-            <p className="text-slate-400 text-sm">Nothing here yet.</p>
+            <p className="text-sm text-slate-400">Nothing here yet.</p>
           ) : (
             <UserSongList userSongs={grouped[status]} />
           )}

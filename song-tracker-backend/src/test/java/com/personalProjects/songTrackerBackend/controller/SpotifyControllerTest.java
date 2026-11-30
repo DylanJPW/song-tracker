@@ -1,10 +1,11 @@
 package com.personalProjects.songTrackerBackend.controller;
 
 import com.personalProjects.songTrackerBackend.auth.JWTRequestFilter;
+import com.personalProjects.songTrackerBackend.exceptions.SpotifyUnavailableException;
+import com.personalProjects.songTrackerBackend.exceptions.TrackNotFoundException;
 import com.personalProjects.songTrackerBackend.model.SongSearchResult;
 import com.personalProjects.songTrackerBackend.service.SpotifyService;
 
-import jakarta.servlet.ServletException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -15,9 +16,9 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.io.IOException;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -85,18 +86,21 @@ class SpotifyControllerTest {
     }
 
     @Test
-    void shouldPropagateExceptionFromSpotifyService() throws Exception {
-
+    void shouldReturnBadGatewayWhenSpotifyIsUnavailable() throws Exception {
         when(spotifyService.searchTracks("error"))
-                .thenThrow(new RuntimeException("Spotify unavailable"));
+                .thenThrow(new SpotifyUnavailableException(new IOException("Connection reset")));
 
-        assertThrows(
-                ServletException.class,
-                () -> mockMvc.perform(get("/api/spotify/search")
+        mockMvc.perform(get("/api/spotify/search")
                         .param("query", "error"))
-        );
+                .andExpect(status().isBadGateway());
+    }
 
-        verify(spotifyService)
-                .searchTracks("error");
+    @Test
+    void shouldReturnNotFoundForAnUnknownTrack() throws Exception {
+        when(spotifyService.getTrack("missing"))
+                .thenThrow(new TrackNotFoundException("missing"));
+
+        mockMvc.perform(get("/api/spotify/tracks/missing"))
+                .andExpect(status().isNotFound());
     }
 }

@@ -11,20 +11,25 @@
 	<groupId>com.personalProjects</groupId>
 	<artifactId>songTrackerBackend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
+	<name>SongTracker Backend</name>
+	<description>REST API for SongTracker, an app for tracking the songs you're learning to play on guitar.</description>
+	<url>https://github.com/DylanJPW/song-tracker</url>
 	<licenses>
-		<license/>
+		<license>
+			<name>MIT License</name>
+			<url>https://opensource.org/licenses/MIT</url>
+		</license>
 	</licenses>
 	<developers>
-		<developer/>
+		<developer>
+			<name>Dylan Winters</name>
+			<url>https://github.com/DylanJPW</url>
+		</developer>
 	</developers>
 	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
+		<connection>scm:git:https://github.com/DylanJPW/song-tracker.git</connection>
+		<developerConnection>scm:git:git@github.com:DylanJPW/song-tracker.git</developerConnection>
+		<url>https://github.com/DylanJPW/song-tracker</url>
 	</scm>
 	<properties>
 		<java.version>21</java.version>
@@ -65,7 +70,6 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.36</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
@@ -154,7 +158,7 @@
 								<exclude>**/client/**</exclude>
 								<exclude>**/config/**</exclude>
 								<exclude>**/model/**</exclude>
-								<exclude>**/SongTrackerApplication.*</exclude>
+								<exclude>**/SongTrackerBackendApplication.*</exclude>
 							</excludes>
 						</configuration>
 					</execution>

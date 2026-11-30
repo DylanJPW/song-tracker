@@ -28,6 +28,7 @@ function renderSuggestions(options: RenderOptions = {}) {
         <SearchSuggestions
           handleSuggestionClick={handleSuggestionClick}
           history={history}
+          onBlur={vi.fn()}
           predictions={predictions}
           showHistory={showHistory}
         />
@@ -93,6 +94,20 @@ describe("SearchSuggestions", () => {
 
       expect(screen.getByText("noah kahan")).toBeInTheDocument();
       expect(screen.getByText("nirvana")).toBeInTheDocument();
+    });
+
+    it("renders each entry as a button, so it can be reached with the keyboard", () => {
+      renderSuggestions({
+        history: ["noah kahan", "nirvana"],
+        showHistory: true,
+      });
+
+      expect(
+        screen.getByRole("button", { name: "noah kahan" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "nirvana" }),
+      ).toBeInTheDocument();
     });
 
     it("reports the entry that was clicked", async () => {

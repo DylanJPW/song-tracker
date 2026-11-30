@@ -23,7 +23,7 @@ export function StatusControl({
       className="flex flex-col gap-y-2 disabled:opacity-60"
       disabled={isPending}
     >
-      <legend className="font-medium text-sm">Status</legend>
+      <legend className="text-sm font-medium">Status</legend>
       <div className="flex flex-row flex-wrap gap-2">
         {songStatuses.map((option) => (
           <button

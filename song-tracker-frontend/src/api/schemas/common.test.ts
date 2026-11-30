@@ -19,9 +19,9 @@ describe("apiDate", () => {
 
 describe("MonthlyPractice", () => {
   it("turns the backend's year-month into the month's name", () => {
-    expect(v.parse(MonthlyPractice, { count: 3, yearMonth: "2026-11" })).toEqual(
-      { count: 3, yearMonth: "November" },
-    );
+    expect(
+      v.parse(MonthlyPractice, { count: 3, yearMonth: "2026-11" }),
+    ).toEqual({ count: 3, yearMonth: "November" });
   });
 
   it("reads the month as 1-based, like the backend sends it", () => {
@@ -33,12 +33,10 @@ describe("MonthlyPractice", () => {
     ).toBe("December");
   });
 
-  it.each([
-    "2026-1",
-    "November",
-    "2026/11",
-    "",
-  ])("rejects %j, which isn't in YYYY-MM form", (yearMonth) => {
-    expect(() => v.parse(MonthlyPractice, { count: 0, yearMonth })).toThrow();
-  });
+  it.each(["2026-1", "November", "2026/11", ""])(
+    "rejects %j, which isn't in YYYY-MM form",
+    (yearMonth) => {
+      expect(() => v.parse(MonthlyPractice, { count: 0, yearMonth })).toThrow();
+    },
+  );
 });

@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import {
   createContext,
   useCallback,
@@ -6,7 +7,6 @@ import {
   useMemo,
   useState,
 } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 import { SESSION_EXPIRED_EVENT } from "@/api/client";
 
@@ -45,9 +45,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
     };
 
-    window.addEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
+    globalThis.addEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
     return () =>
-      window.removeEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
+      globalThis.removeEventListener(
+        SESSION_EXPIRED_EVENT,
+        handleSessionExpired,
+      );
   }, [logout]);
 
   const value = useMemo(

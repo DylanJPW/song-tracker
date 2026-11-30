@@ -11,10 +11,10 @@ export function Equaliser() {
       aria-hidden="true"
       className="flex h-6 items-end gap-1 self-end pb-1.5"
     >
-      {BARS.map(({ delayMs, durationMs }, index) => (
+      {BARS.map(({ delayMs, durationMs }) => (
         <span
           className="h-6 w-1 origin-bottom rounded-full bg-amber-500 motion-safe:animate-equalize"
-          key={index}
+          key={delayMs}
           style={{
             animationDelay: `${delayMs}ms`,
             animationDuration: `${durationMs}ms`,

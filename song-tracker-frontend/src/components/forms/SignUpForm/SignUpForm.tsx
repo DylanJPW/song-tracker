@@ -54,8 +54,8 @@ export function SignUpForm({ setIsSignUp }: LoginSignUpProps) {
       onSubmit={handleSubmit(onSubmit)}
     >
       <div className="mb-4 md:mb-6">
-        <h2 className="font-bold text-2xl">Create an account</h2>
-        <p className="mt-1 text-slate-400 text-sm">
+        <h2 className="text-2xl font-bold">Create an account</h2>
+        <p className="mt-1 text-sm text-slate-400">
           Start tracking the songs you're learning to play.
         </p>
       </div>

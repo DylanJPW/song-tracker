@@ -197,6 +197,48 @@ describe("SearchBar", () => {
       const { user } = renderSearchBar({ history: ["noah kahan"] });
 
       await user.click(getInput());
+      await user.tab({ shift: true });
+
+      expect(screen.queryByText("noah kahan")).not.toBeInTheDocument();
+    });
+
+    it("opens when the input is reached with the keyboard", async () => {
+      const { user } = renderSearchBar({ history: ["noah kahan"] });
+
+      await user.tab();
+
+      expect(getInput()).toHaveFocus();
+      expect(screen.getByText("noah kahan")).toBeInTheDocument();
+    });
+
+    it("stays open while tabbing from the input into the rows", async () => {
+      const { user } = renderSearchBar({ history: ["noah kahan"] });
+
+      await user.tab();
+      await user.tab();
+
+      expect(screen.getByRole("button", { name: "noah kahan" })).toHaveFocus();
+    });
+
+    it("lets a keyboard user choose a row with Enter", async () => {
+      const { setSearchParams, user } = renderSearchBar({
+        history: ["noah kahan"],
+      });
+
+      await user.tab();
+      await user.tab();
+      await user.keyboard("{Enter}");
+
+      expect(setSearchParams).toHaveBeenCalledWith({ q: "noah kahan" });
+      expect(screen.queryByRole("list")).not.toBeInTheDocument();
+      expect(getInput()).toHaveFocus();
+    });
+
+    it("closes the panel when tabbing past the last row", async () => {
+      const { user } = renderSearchBar({ history: ["noah kahan"] });
+
+      await user.tab();
+      await user.tab();
       await user.tab();
 
       expect(screen.queryByText("noah kahan")).not.toBeInTheDocument();

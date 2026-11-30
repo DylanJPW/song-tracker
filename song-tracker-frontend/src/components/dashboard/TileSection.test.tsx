@@ -34,7 +34,9 @@ describe("TileSection", () => {
   it("shows each stat in its own tile", () => {
     renderTiles();
 
-    expect(within(getTile("In last 30 days")).getByText("4")).toBeInTheDocument();
+    expect(
+      within(getTile("In last 30 days")).getByText("4"),
+    ).toBeInTheDocument();
     expect(within(getTile("In November")).getByText("2")).toBeInTheDocument();
     expect(within(getTile("In library")).getByText("12")).toBeInTheDocument();
   });
@@ -48,10 +50,14 @@ describe("TileSection", () => {
   it('says "Song" for exactly one and "Songs" otherwise', () => {
     renderTiles({ count: 1, practisedInLast30Days: 0, songCount: 2 });
 
-    expect(within(getTile("In November")).getByText("Song")).toBeInTheDocument();
+    expect(
+      within(getTile("In November")).getByText("Song"),
+    ).toBeInTheDocument();
     expect(
       within(getTile("In last 30 days")).getByText("Songs"),
     ).toBeInTheDocument();
-    expect(within(getTile("In library")).getByText("Songs")).toBeInTheDocument();
+    expect(
+      within(getTile("In library")).getByText("Songs"),
+    ).toBeInTheDocument();
   });
 });

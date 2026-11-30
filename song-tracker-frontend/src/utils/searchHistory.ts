@@ -8,13 +8,17 @@ const history = v.array(v.string());
 function save(entries: string[]) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-  } catch {}
+  } catch {
+    // Storage may be full or disabled; history is optional, so carry on.
+  }
 }
 
 export function clear(): string[] {
   try {
     localStorage.removeItem(STORAGE_KEY);
-  } catch {}
+  } catch {
+    // Storage may be disabled; there's nothing to clear, so carry on.
+  }
   return [];
 }
 

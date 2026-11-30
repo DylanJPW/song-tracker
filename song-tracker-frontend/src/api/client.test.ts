@@ -23,7 +23,6 @@ describe("apiClient", () => {
       "/api/user-songs",
       expect.objectContaining({
         headers: expect.objectContaining({
-          // biome-ignore lint/style/useNamingConvention: Authorization is capitalised
           Authorization: "Bearer token-123",
         }),
       }),
@@ -35,7 +34,8 @@ describe("apiClient", () => {
 
     await apiClient("/spotify/search?query=maine");
 
-    const [, options] = fetchSpy.mock.calls[0];
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    const options = fetchSpy.mock.calls[0]?.[1];
     expect(options?.headers).not.toHaveProperty("Authorization");
   });
 
@@ -43,22 +43,22 @@ describe("apiClient", () => {
     localStorage.setItem("jwt", "expired-token");
     mockFetch(401);
     const listener = vi.fn();
-    window.addEventListener(SESSION_EXPIRED_EVENT, listener);
+    globalThis.addEventListener(SESSION_EXPIRED_EVENT, listener);
 
     await apiClient("/user-songs/dashboard");
 
-    window.removeEventListener(SESSION_EXPIRED_EVENT, listener);
+    globalThis.removeEventListener(SESSION_EXPIRED_EVENT, listener);
     expect(listener).toHaveBeenCalledOnce();
   });
 
   it("does not announce an expired session for a 401 without a token, like a wrong password", async () => {
     mockFetch(401);
     const listener = vi.fn();
-    window.addEventListener(SESSION_EXPIRED_EVENT, listener);
+    globalThis.addEventListener(SESSION_EXPIRED_EVENT, listener);
 
     await apiClient("/users/login", { method: "POST" });
 
-    window.removeEventListener(SESSION_EXPIRED_EVENT, listener);
+    globalThis.removeEventListener(SESSION_EXPIRED_EVENT, listener);
     expect(listener).not.toHaveBeenCalled();
   });
 

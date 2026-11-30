@@ -7,14 +7,14 @@ export const apiDate = v.pipe(
 
 const yearMonth = v.pipe(
   v.string(),
-  v.regex(/^\d{4}-\d{2}$/),
+  v.regex(/^\d{4}-\d{2}$/u),
   v.transform((value) => {
     const [year, month] = value.split("-");
 
     if (year && month) {
       return new Date(
-        parseInt(year),
-        parseInt(month) - 1,
+        Number.parseInt(year, 10),
+        Number.parseInt(month, 10) - 1,
         1,
       ).toLocaleDateString("en-GB", { month: "long" });
     }

@@ -5,14 +5,13 @@ export async function apiClient(endpoint: string, options?: RequestInit) {
   const response = await fetch(`/api${endpoint}`, {
     ...options,
     headers: {
-      // biome-ignore lint/style/useNamingConvention: Authorization is capitalised
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options?.headers,
     },
   });
 
   if (response.status === 401 && token) {
-    window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+    globalThis.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
   }
 
   return response;

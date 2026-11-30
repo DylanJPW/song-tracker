@@ -26,7 +26,6 @@ describe("currentUser", () => {
       "/api/users/currentUser",
       expect.objectContaining({
         headers: expect.objectContaining({
-          // biome-ignore lint/style/useNamingConvention: Authorization is capitalised
           Authorization: "Bearer token-123",
         }),
       }),

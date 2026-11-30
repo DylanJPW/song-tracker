@@ -9,6 +9,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.util.Optional;
@@ -66,5 +68,24 @@ public class UserServiceTest {
         assertNotEquals("plainPassword", result.getPassword());
         assertTrue(result.getPassword().startsWith("$2"));
         verify(userRepository).save(any());
+    }
+
+    // loadUserByUsername
+    @Test
+    void shouldLoadUserDetailsByUsername() {
+        User user = new User("Test User", "$2a$10$hashed");
+        when(userRepository.findByUsername("Test User")).thenReturn(Optional.of(user));
+
+        UserDetails details = userService.loadUserByUsername("Test User");
+
+        assertEquals("Test User", details.getUsername());
+        assertEquals("$2a$10$hashed", details.getPassword());
+    }
+
+    @Test
+    void shouldThrowWhenLoadingAMissingUser() {
+        when(userRepository.findByUsername("missing")).thenReturn(Optional.empty());
+
+        assertThrows(UsernameNotFoundException.class, () -> userService.loadUserByUsername("missing"));
     }
 }

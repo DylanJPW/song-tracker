@@ -1,10 +1,10 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useAuth } from "@/context/AuthContext";
-import { LandingPage } from "@/pages/LandingPage";
 import { currentUser } from "@/api/authentication";
 import { getDashboardUserSongs } from "@/api/userSongs";
 import { Section } from "@/components/dashboard/Section";
 import { TileSection } from "@/components/dashboard/TileSection";
+import { useAuth } from "@/context/AuthContext";
+import { LandingPage } from "@/pages/LandingPage";
 
 export function HomePage() {
   const { isLoggedIn } = useAuth();
@@ -28,13 +28,13 @@ function Dashboard() {
   });
 
   return (
-    <div className="flex flex-col mx-auto w-full max-w-2xl p-4 gap-y-4">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-y-4 p-4">
       <section aria-labelledby="title">
         <div className="flex flex-col gap-y-2">
-          <h1 id="title" className="mt-3 font-bold text-3xl">
+          <h1 className="mt-3 text-3xl font-bold" id="title">
             Welcome back, {user.username}
           </h1>
-          <p className="text-muted text-sm">
+          <p className="text-sm text-muted">
             Track the songs you're learning to play.
           </p>
         </div>
@@ -46,20 +46,20 @@ function Dashboard() {
           songCount={dashboardData.songCount}
         />
       </section>
-      <section className="flex flex-col gap-4" aria-label="suggestions">
+      <section aria-label="suggestions" className="flex flex-col gap-4">
         <Section
-          title="Continue learning from where you left off"
           emptyMessage="You haven't practised anything yet."
+          title="Continue learning from where you left off"
           userSong={dashboardData.mostRecentlyPractised}
         />
         <Section
-          title="It's been a while since you practised this"
           emptyMessage="You haven't practised anything yet."
+          title="It's been a while since you practised this"
           userSong={dashboardData.oldestPractised}
         />
         <Section
-          title="Try something new"
           emptyMessage="You haven't added any songs yet."
+          title="Try something new"
           userSong={dashboardData.newlyAdded}
         />
       </section>

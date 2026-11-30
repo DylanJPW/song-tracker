@@ -106,7 +106,9 @@ describe("HomePage", () => {
 
       await screen.findByRole("heading", { level: 1 });
 
-      expect(within(getTile("In last 30 days")).getByText("4")).toBeInTheDocument();
+      expect(
+        within(getTile("In last 30 days")).getByText("4"),
+      ).toBeInTheDocument();
       expect(within(getTile("In November")).getByText("2")).toBeInTheDocument();
       expect(within(getTile("In library")).getByText("12")).toBeInTheDocument();
     });

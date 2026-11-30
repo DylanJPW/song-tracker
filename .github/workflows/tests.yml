@@ -2,6 +2,8 @@ name: Run Tests
 
 on:
   pull_request:
+  push:
+    branches: [master]
 
 jobs:
   backend-tests:
@@ -62,3 +64,12 @@ jobs:
 
       - name: Test
         run: pnpm test:ci
+
+      - name: Biome lint
+        run: pnpm biome ci
+
+      - name: Type check
+        run: pnpm lint:tsc
+
+      - name: Format check
+        run: pnpm format:check

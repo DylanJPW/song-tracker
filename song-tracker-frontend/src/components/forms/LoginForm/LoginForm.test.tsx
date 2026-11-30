@@ -3,8 +3,14 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useNavigate } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { LoginResponse, User } from "@/api/authentication";
 import { useAuth } from "@/context/AuthContext";
 import { LoginForm } from "./LoginForm";
+
+interface CapturedMutationOptions {
+  onSuccess: (data: LoginResponse, variables: User) => void;
+  onError: (error: Error) => void;
+}
 
 vi.mock("@tanstack/react-query", () => ({
   useMutation: vi.fn(),
@@ -26,7 +32,7 @@ describe("LoginForm", () => {
   const login = vi.fn();
   const navigate = vi.fn();
   const mutate = vi.fn();
-  let mutationOptions: any;
+  let mutationOptions: CapturedMutationOptions;
 
   const renderLoginForm = () => {
     render(<LoginForm setIsSignUp={vi.fn()} />);
@@ -45,7 +51,7 @@ describe("LoginForm", () => {
     vi.mocked(useNavigate).mockReturnValue(navigate);
 
     vi.mocked(useMutation).mockImplementation((options) => {
-      mutationOptions = options;
+      mutationOptions = options as unknown as CapturedMutationOptions;
 
       return {
         mutate,

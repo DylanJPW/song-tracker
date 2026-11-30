@@ -3,28 +3,23 @@ package com.personalProjects.songTrackerBackend.service;
 import com.personalProjects.songTrackerBackend.model.Song;
 import com.personalProjects.songTrackerBackend.model.SongSearchResult;
 import com.personalProjects.songTrackerBackend.repository.SongRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class SongService {
-    @Autowired
-    private SongRepository songRepository;
+    private final SongRepository songRepository;
+    private final SpotifyService spotifyService;
 
-    @Autowired
-    private SpotifyService spotifyService;
+    public SongService(SongRepository songRepository, SpotifyService spotifyService) {
+        this.songRepository = songRepository;
+        this.spotifyService = spotifyService;
+    }
 
     public Song getOrCreateFromSpotify(String spotifyId) {
 
         return songRepository.findBySpotifyId(spotifyId)
                 .orElseGet(() -> {
-
-                    SongSearchResult track = null;
-                    try {
-                        track = spotifyService.getTrack(spotifyId);
-                    } catch (Exception e) {
-                        throw new RuntimeException(e);
-                    }
+                    SongSearchResult track = spotifyService.getTrack(spotifyId);
 
                     Song song = new Song(
                             track.spotifyId(),
