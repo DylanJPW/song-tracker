@@ -1,5 +1,11 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { type ChangeEvent, type SubmitEvent, useRef, useState } from "react";
+import {
+  type ChangeEvent,
+  type FocusEvent,
+  type SubmitEvent,
+  useRef,
+  useState,
+} from "react";
 import type { SetURLSearchParams } from "react-router";
 import { getSearchResults } from "@/api/songs";
 import {
@@ -20,6 +26,7 @@ interface SearchBarProps {
 export function SearchBar({ defaultValue, setSearchParams }: SearchBarProps) {
   const [input, setInput] = useState(defaultValue);
   const inputRef = useRef<HTMLInputElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const showHistory = input.trim().length === 0;
 
   const history = list()
@@ -56,6 +63,12 @@ export function SearchBar({ defaultValue, setSearchParams }: SearchBarProps) {
     );
   }
 
+  function handleBlur(event: FocusEvent<HTMLElement>) {
+    if (!containerRef.current?.contains(event.relatedTarget)) {
+      setShowSuggestions(false);
+    }
+  }
+
   function handleSuggestionClick(suggestion: string) {
     inputRef.current?.focus();
     setSearchParams({ q: suggestion });
@@ -64,16 +77,11 @@ export function SearchBar({ defaultValue, setSearchParams }: SearchBarProps) {
   }
 
   return (
-    <div
-      className="relative w-full"
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
-          setShowSuggestions(false);
-      }}
-    >
+    <div className="relative w-full" ref={containerRef}>
       <form onSubmit={handleSubmit}>
         <input
           className="h-11 w-full rounded-lg border border-line bg-surface px-4 text-base text-content placeholder:text-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+          onBlur={handleBlur}
           onChange={handleChange}
           onClick={() => setShowSuggestions(true)}
           onFocus={() => setShowSuggestions(true)}
@@ -87,6 +95,7 @@ export function SearchBar({ defaultValue, setSearchParams }: SearchBarProps) {
         <SearchSuggestions
           handleSuggestionClick={handleSuggestionClick}
           history={history}
+          onBlur={handleBlur}
           predictions={predictions}
           showHistory={showHistory}
         />

@@ -233,6 +233,16 @@ describe("SearchBar", () => {
       expect(screen.queryByRole("list")).not.toBeInTheDocument();
       expect(getInput()).toHaveFocus();
     });
+
+    it("closes the panel when tabbing past the last row", async () => {
+      const { user } = renderSearchBar({ history: ["noah kahan"] });
+
+      await user.tab();
+      await user.tab();
+      await user.tab();
+
+      expect(screen.queryByText("noah kahan")).not.toBeInTheDocument();
+    });
   });
 
   describe("song suggestions", () => {

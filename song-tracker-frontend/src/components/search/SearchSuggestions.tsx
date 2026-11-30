@@ -1,3 +1,4 @@
+import type { FocusEvent } from "react";
 import { FiClock, FiSearch } from "react-icons/fi";
 import { Link } from "react-router";
 import type { SpotifySong } from "@/api/schemas/SongSchema";
@@ -6,11 +7,13 @@ import { MAX_SUGGESTIONS } from "@/components/search/consts";
 interface HistorySuggestionProps {
   history: string[];
   handleSuggestionClick: (s: string) => void;
+  onBlur: (event: FocusEvent<HTMLElement>) => void;
 }
 
 function HistorySuggestion({
   history,
   handleSuggestionClick,
+  onBlur,
 }: HistorySuggestionProps) {
   return (
     <ul className="max-h-96 overflow-y-auto py-1">
@@ -18,6 +21,7 @@ function HistorySuggestion({
         <li key={s}>
           <button
             className="flex w-full cursor-pointer items-center gap-x-3 px-4 py-2.5 text-left text-sm hover:bg-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+            onBlur={onBlur}
             onClick={() => handleSuggestionClick(s)}
             onMouseDown={(e) => e.preventDefault()}
             type="button"
@@ -37,11 +41,13 @@ function HistorySuggestion({
 interface PredictionSuggestionProps {
   predictions: SpotifySong[] | undefined;
   handleSuggestionClick: (s: string) => void;
+  onBlur: (event: FocusEvent<HTMLElement>) => void;
 }
 
 function PredictionSuggestion({
   predictions = [],
   handleSuggestionClick,
+  onBlur,
 }: PredictionSuggestionProps) {
   return (
     <ul className="max-h-96 overflow-y-auto py-1">
@@ -49,6 +55,7 @@ function PredictionSuggestion({
         <li key={s.spotifyId}>
           <Link
             className="flex items-center gap-x-3 px-4 py-2.5 text-sm hover:bg-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+            onBlur={onBlur}
             onClick={() => handleSuggestionClick(s.title)}
             onMouseDown={(e) => e.preventDefault()}
             to={`/songs/${s.spotifyId}`}
@@ -70,6 +77,7 @@ interface SearchSuggestionsProps {
   history: string[];
   predictions: SpotifySong[] | undefined;
   handleSuggestionClick: (s: string) => void;
+  onBlur: (event: FocusEvent<HTMLElement>) => void;
 }
 
 export function SearchSuggestions({
@@ -77,6 +85,7 @@ export function SearchSuggestions({
   history = [],
   predictions = [],
   handleSuggestionClick,
+  onBlur,
 }: SearchSuggestionsProps) {
   const isEmpty = showHistory ? history.length === 0 : predictions.length === 0;
 
@@ -90,10 +99,12 @@ export function SearchSuggestions({
         <HistorySuggestion
           handleSuggestionClick={handleSuggestionClick}
           history={history}
+          onBlur={onBlur}
         />
       ) : (
         <PredictionSuggestion
           handleSuggestionClick={handleSuggestionClick}
+          onBlur={onBlur}
           predictions={predictions}
         />
       )}

@@ -28,6 +28,7 @@ function renderSuggestions(options: RenderOptions = {}) {
         <SearchSuggestions
           handleSuggestionClick={handleSuggestionClick}
           history={history}
+          onBlur={vi.fn()}
           predictions={predictions}
           showHistory={showHistory}
         />
