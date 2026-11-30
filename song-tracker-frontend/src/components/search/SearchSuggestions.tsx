@@ -15,14 +15,19 @@ function HistorySuggestion({
   return (
     <ul className="max-h-96 overflow-y-auto py-1">
       {history.map((s) => (
-        <li
-          key={s}
-          className="flex cursor-pointer items-center gap-x-3 px-4 py-2.5 text-sm hover:bg-surface-hover"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={() => handleSuggestionClick(s)}
-        >
-          <FiClock aria-hidden={true} className="size-4 shrink-0 text-muted" />
-          <span className="truncate">{s}</span>
+        <li key={s}>
+          <button
+            className="flex w-full cursor-pointer items-center gap-x-3 px-4 py-2.5 text-left text-sm hover:bg-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+            onClick={() => handleSuggestionClick(s)}
+            onMouseDown={(e) => e.preventDefault()}
+            type="button"
+          >
+            <FiClock
+              aria-hidden={true}
+              className="size-4 shrink-0 text-muted"
+            />
+            <span className="truncate">{s}</span>
+          </button>
         </li>
       ))}
     </ul>
@@ -41,18 +46,18 @@ function PredictionSuggestion({
   return (
     <ul className="max-h-96 overflow-y-auto py-1">
       {predictions.slice(0, MAX_SUGGESTIONS).map((s) => (
-        <li
-          key={s.spotifyId}
-          className="flex cursor-pointer items-center gap-x-3 px-4 py-2.5 text-sm hover:bg-surface-hover"
-          onMouseDown={(e) => e.preventDefault()}
-        >
-          <FiSearch aria-hidden={true} className="size-4 shrink-0 text-muted" />
+        <li key={s.spotifyId}>
           <Link
-            className="truncate"
-            to={`/songs/${s.spotifyId}`}
+            className="flex items-center gap-x-3 px-4 py-2.5 text-sm hover:bg-surface-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
             onClick={() => handleSuggestionClick(s.title)}
+            onMouseDown={(e) => e.preventDefault()}
+            to={`/songs/${s.spotifyId}`}
           >
-            {s.title}
+            <FiSearch
+              aria-hidden={true}
+              className="size-4 shrink-0 text-muted"
+            />
+            <span className="truncate">{s.title}</span>
           </Link>
         </li>
       ))}

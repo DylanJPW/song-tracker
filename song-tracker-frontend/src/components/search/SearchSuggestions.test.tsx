@@ -95,6 +95,20 @@ describe("SearchSuggestions", () => {
       expect(screen.getByText("nirvana")).toBeInTheDocument();
     });
 
+    it("renders each entry as a button, so it can be reached with the keyboard", () => {
+      renderSuggestions({
+        history: ["noah kahan", "nirvana"],
+        showHistory: true,
+      });
+
+      expect(
+        screen.getByRole("button", { name: "noah kahan" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "nirvana" }),
+      ).toBeInTheDocument();
+    });
+
     it("reports the entry that was clicked", async () => {
       const { handleSuggestionClick, user } = renderSuggestions({
         history: ["noah kahan", "nirvana"],

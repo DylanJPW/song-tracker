@@ -1,4 +1,4 @@
-import { type SubmitEvent, type ChangeEvent, useState } from "react";
+import { type SubmitEvent, type ChangeEvent, useRef, useState } from "react";
 import { type SetURLSearchParams } from "react-router";
 import { add, list } from "@/utils/searchHistory";
 import { useDebouncedValue } from "@/utils/useDebouncedValue";
@@ -19,6 +19,7 @@ interface SearchBarProps {
 
 export function SearchBar({ defaultValue, setSearchParams }: SearchBarProps) {
   const [input, setInput] = useState(defaultValue);
+  const inputRef = useRef<HTMLInputElement>(null);
   const showHistory = input.trim().length === 0;
 
   const history = list()
@@ -56,25 +57,30 @@ export function SearchBar({ defaultValue, setSearchParams }: SearchBarProps) {
   }
 
   function handleSuggestionClick(suggestion: string) {
+    inputRef.current?.focus();
     setSearchParams({ q: suggestion });
     setInput(suggestion);
     setShowSuggestions(false);
   }
 
   return (
-    <div className="relative w-full">
+    <div
+      className="relative w-full"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          setShowSuggestions(false);
+      }}
+    >
       <form onSubmit={handleSubmit}>
         <input
           className="h-11 w-full rounded-lg border border-line bg-surface px-4 text-base text-content placeholder:text-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-accent"
           onChange={handleChange}
+          onClick={() => setShowSuggestions(true)}
+          onFocus={() => setShowSuggestions(true)}
           placeholder="Song, album, or artist"
+          ref={inputRef}
           type="search"
           value={input}
-          onClick={() => setShowSuggestions(true)}
-          onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget))
-              setShowSuggestions(false);
-          }}
         />
       </form>
       {showSuggestions && (
