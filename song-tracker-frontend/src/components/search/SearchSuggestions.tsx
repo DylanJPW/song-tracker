@@ -75,9 +75,6 @@ export function SearchSuggestions({
 }: SearchSuggestionsProps) {
   const isEmpty = showHistory ? history.length === 0 : predictions.length === 0;
 
-  console.log("Test showHistory:", showHistory);
-  console.log("Test isEmpty:", isEmpty);
-
   if (isEmpty) {
     return null;
   }
