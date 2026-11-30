@@ -3,8 +3,14 @@ import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useNavigate } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { LoginResponse, User } from "@/api/authentication";
 import { useAuth } from "@/context/AuthContext";
 import { SignUpForm } from "./SignUpForm";
+
+interface CapturedMutationOptions {
+  onSuccess: (data: LoginResponse, variables: User) => void;
+  onError: (error: Error) => void;
+}
 
 vi.mock("@tanstack/react-query", () => ({
   useMutation: vi.fn(),
@@ -26,7 +32,7 @@ describe("SignUpForm", () => {
   const login = vi.fn();
   const navigate = vi.fn();
   const mutate = vi.fn();
-  let mutationOptions: any;
+  let mutationOptions: CapturedMutationOptions;
 
   const renderSignUpForm = () => {
     render(<SignUpForm setIsSignUp={vi.fn()} />);
@@ -45,7 +51,7 @@ describe("SignUpForm", () => {
     vi.mocked(useNavigate).mockReturnValue(navigate);
 
     vi.mocked(useMutation).mockImplementation((options) => {
-      mutationOptions = options;
+      mutationOptions = options as unknown as CapturedMutationOptions;
 
       return {
         mutate,
@@ -147,16 +153,16 @@ describe("SignUpForm", () => {
     expect(navigate).toHaveBeenCalledWith("/");
   });
 
-  it.skip("shows a username error when signup fails", () => {
+  it("shows a username error when signup fails", async () => {
+    renderSignUpForm();
+
     act(() => {
-      renderSignUpForm();
+      mutationOptions.onError(new Error("Username already exists"));
     });
 
-    mutationOptions.onError({
-      message: "Username already exists",
-    });
-
-    expect(screen.findByText("Username already exists")).toBeInTheDocument();
+    expect(
+      await screen.findByText("Username already exists"),
+    ).toBeInTheDocument();
   });
 
   it("switches back to the login form", async () => {
