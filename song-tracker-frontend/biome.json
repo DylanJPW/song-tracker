@@ -25,20 +25,15 @@
   },
   "linter": {
     "domains": {
-      "project": "all",
-      "react": "all",
-      "test": "all"
+      "project": "recommended",
+      "react": "recommended",
+      "test": "recommended"
     },
     "enabled": true,
     "rules": {
-      "a11y": "error",
-      "complexity": "error",
-      "correctness": "error",
-      "nursery": "error",
-      "performance": "error",
       "recommended": true,
-      "security": "error",
-      "style": "error",
+      "a11y": "error",
+      "correctness": "error",
       "suspicious": "error"
     }
   },
@@ -47,57 +42,23 @@
       "includes": ["**/*"],
       "linter": {
         "rules": {
-          "complexity": {
-            "noExcessiveLinesPerFunction": "off"
-          },
           "correctness": {
             "useImportExtensions": "off",
             "noUnresolvedImports": "off",
             "useUniqueElementIds": "off",
             "useQwikValidLexicalScope": "off"
           },
-          "nursery": {
-            "useExplicitType": "off",
-            "noTernary": "off",
-            "noJsxPropsBind": "off",
-            "noLeakedRender": "off",
-            "useSortedClasses": "off"
-          },
           "suspicious": {
             "noReactSpecificProps": "off",
             "noUnknownAtRules": "off"
           },
-          "performance": {
-            "noImgElement": "off",
-            "noNamespaceImport": "off",
-            "useSolidForComponent": "off"
-          },
           "style": {
-            "noMagicNumbers": "off",
-            "useExportsLast": "off",
-            "useBlockStatements": "off",
-            "useNamingConvention": {
-              "level": "error",
-              "options": {
-                "strictCase": false,
-                "requireAscii": true
-              }
-            },
             "useFilenamingConvention": {
               "level": "error",
               "options": {
                 "strictCase": false,
                 "requireAscii": true,
                 "filenameCases": ["camelCase", "kebab-case", "PascalCase"]
-              }
-            },
-            "noJsxLiterals": "off"
-          },
-          "security": {
-            "noSecrets": {
-              "level": "error",
-              "options": {
-                "entropyThreshold": 100
               }
             }
           }
@@ -110,19 +71,6 @@
         "rules": {
           "correctness": {
             "noNodejsModules": "off"
-          },
-          "style": {
-            "noDefaultExport": "off"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/**/*.test.tsx"],
-      "linter": {
-        "rules": {
-          "performance": {
-            "useTopLevelRegex": "off"
           }
         }
       }

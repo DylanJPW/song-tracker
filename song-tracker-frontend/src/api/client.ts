@@ -5,7 +5,6 @@ export async function apiClient(endpoint: string, options?: RequestInit) {
   const response = await fetch(`/api${endpoint}`, {
     ...options,
     headers: {
-      // biome-ignore lint/style/useNamingConvention: Authorization is capitalised
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options?.headers,
     },
