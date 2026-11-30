@@ -14,7 +14,7 @@ export function SongRowLink({ children, spotifyId, state }: SongRowLinkProps) {
 
   return (
     <Link
-      className="group block focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-accent"
+      className="group block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
       state={state}
       to={`/songs/${spotifyId}`}
     >

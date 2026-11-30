@@ -69,7 +69,7 @@ function SearchContent({
       <EmptyState
         action={
           <button
-            className="cursor-pointer rounded-full bg-accent px-4 py-2 font-medium text-page text-sm"
+            className="cursor-pointer rounded-full bg-accent px-4 py-2 text-sm font-medium text-page"
             onClick={onRetry}
             type="button"
           >
@@ -99,7 +99,7 @@ function SearchContent({
 
   return (
     <>
-      <p className="my-2 text-muted text-sm">
+      <p className="my-2 text-sm text-muted">
         {data.length} {data.length === 1 ? "result" : "results"} for "{query}"
       </p>
       <SongList songs={data} />
@@ -128,7 +128,7 @@ export function SearchResultsPage() {
       <Head
         title={query === "" ? "Search - SongTracker" : `${query} - SongTracker`}
       />
-      <h1 className="mb-4 font-bold text-xl">Search</h1>
+      <h1 className="mb-4 text-xl font-bold">Search</h1>
 
       <SearchBar defaultValue={query} setSearchParams={setSearchParams} />
 

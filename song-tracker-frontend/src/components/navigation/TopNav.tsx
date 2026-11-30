@@ -17,9 +17,9 @@ export function TopNav() {
   const { isLoggedIn, logout } = useAuth();
 
   return (
-    <header className="sticky top-0 z-20 hidden border-gray-200 border-b bg-white md:block dark:border-gray-700 dark:bg-gray-900">
+    <header className="sticky top-0 z-20 hidden border-b border-gray-200 bg-white md:block dark:border-gray-700 dark:bg-gray-900">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-x-6 px-4 py-3">
-        <Link className="font-bold text-lg" to="/">
+        <Link className="text-lg font-bold" to="/">
           SongTracker
         </Link>
         <nav aria-label="Primary">

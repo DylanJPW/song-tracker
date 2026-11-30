@@ -22,7 +22,7 @@ export function App() {
     <ErrorBoundary fallbackRender={renderError}>
       <Head title="SongTracker" />
       <AuthProvider>
-        <main className="flex min-h-dvh flex-col grow pb-24 md:pb-0">
+        <main className="flex min-h-dvh grow flex-col pb-24 md:pb-0">
           <Navbar />
           <AppRoutes />
           <ToastContainer

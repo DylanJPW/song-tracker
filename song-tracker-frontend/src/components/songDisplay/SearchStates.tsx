@@ -6,7 +6,7 @@ export function SongListSkeleton() {
   return (
     <ul
       aria-hidden={true}
-      className="w-full divide-y divide-line border-line border-y"
+      className="w-full divide-y divide-line border-y border-line"
     >
       {SKELETON_ROWS.map((row) => (
         <li className="flex animate-pulse items-center gap-x-3 p-3" key={row}>
@@ -36,7 +36,7 @@ export function EmptyState({ action, body, icon, title }: EmptyStateProps) {
         {icon}
       </span>
       <p className="font-medium">{title}</p>
-      <p className="max-w-sm text-muted text-sm">{body}</p>
+      <p className="max-w-sm text-sm text-muted">{body}</p>
       {action}
     </div>
   );

@@ -53,8 +53,8 @@ export function LoginForm({ setIsSignUp }: LoginSignUpProps) {
       onSubmit={handleSubmit(onSubmit)}
     >
       <div className="mb-4 md:mb-6">
-        <h2 className="font-bold text-2xl">Log in</h2>
-        <p className="mt-1 text-slate-400 text-sm">
+        <h2 className="text-2xl font-bold">Log in</h2>
+        <p className="mt-1 text-sm text-slate-400">
           Pick up where you left off with the songs you're learning.
         </p>
       </div>

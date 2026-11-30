@@ -7,7 +7,7 @@ interface SongListProps {
 
 export function SongList({ songs }: SongListProps) {
   return (
-    <ul className="w-full divide-y divide-line border-line border-y">
+    <ul className="w-full divide-y divide-line border-y border-line">
       {songs.map((song) => (
         <li key={song.spotifyId ?? song.id}>
           <SongItem song={song} />

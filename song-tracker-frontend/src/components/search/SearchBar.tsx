@@ -50,7 +50,9 @@ export function SearchBar({ defaultValue, setSearchParams }: SearchBarProps) {
     const trimmedLength = value.trim().length;
 
     setInput(value);
-    setShowSuggestions(trimmedLength === 0 || trimmedLength >= MIN_QUERY_LENGTH);
+    setShowSuggestions(
+      trimmedLength === 0 || trimmedLength >= MIN_QUERY_LENGTH,
+    );
   }
 
   function handleSuggestionClick(suggestion: string) {

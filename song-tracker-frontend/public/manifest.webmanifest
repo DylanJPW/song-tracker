@@ -1,25 +1,25 @@
 {
-	"background_color": "#0f172a",
-	"description": "Track the songs you're learning to play on guitar.",
-	"display": "standalone",
-	"icons": [
-		{
-			"purpose": "maskable",
-			"sizes": "192x192",
-			"src": "/icon-192x192.png",
-			"type": "image/png"
-		},
-		{
-			"sizes": "512x512",
-			"src": "/icon-512x512.png",
-			"type": "image/png"
-		}
-	],
-	"id": "/",
-	"lang": "en",
-	"name": "SongTracker",
-	"scope": "/",
-	"short_name": "SongTracker",
-	"start_url": "/",
-	"theme_color": "#0f172a"
+  "background_color": "#0f172a",
+  "description": "Track the songs you're learning to play on guitar.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "maskable",
+      "sizes": "192x192",
+      "src": "/icon-192x192.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "512x512",
+      "src": "/icon-512x512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "lang": "en",
+  "name": "SongTracker",
+  "scope": "/",
+  "short_name": "SongTracker",
+  "start_url": "/",
+  "theme_color": "#0f172a"
 }

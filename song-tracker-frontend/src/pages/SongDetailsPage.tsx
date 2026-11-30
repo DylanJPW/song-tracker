@@ -28,7 +28,7 @@ function BackLink() {
   if (globalThis.history.length > 1) {
     return (
       <button
-        className="cursor-pointer self-start text-slate-400 text-sm hover:text-slate-200"
+        className="cursor-pointer self-start text-sm text-slate-400 hover:text-slate-200"
         onClick={() => navigate(-1)}
         type="button"
       >
@@ -39,7 +39,7 @@ function BackLink() {
 
   return (
     <Link
-      className="self-start text-slate-400 text-sm hover:text-slate-200"
+      className="self-start text-sm text-slate-400 hover:text-slate-200"
       to="/"
     >
       &larr; All songs
@@ -54,7 +54,7 @@ interface DetailRowProps {
 
 function DetailRow({ label, value }: DetailRowProps) {
   return (
-    <div className="flex justify-between gap-x-4 border-slate-700 border-b py-2">
+    <div className="flex justify-between gap-x-4 border-b border-slate-700 py-2">
       <dt className="text-slate-400">{label}</dt>
       <dd className="text-right">{value}</dd>
     </div>
@@ -247,7 +247,7 @@ function SongDetails({ spotifyId }: SongDetailsProps) {
           size={DETAIL_ART_SIZE}
         />
         <div className="flex flex-col gap-y-1">
-          <h1 className="font-bold text-xl">{song.title}</h1>
+          <h1 className="text-xl font-bold">{song.title}</h1>
           <p className="text-slate-400">{song.album}</p>
           <p>{song.artist}</p>
         </div>

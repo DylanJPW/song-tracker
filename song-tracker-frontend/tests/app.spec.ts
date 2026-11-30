@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-
 test("shows the landing page to a logged-out visitor", async ({ page }) => {
   await page.goto("/");
 
@@ -36,5 +35,7 @@ test("shows the dashboard to a logged-in user", async ({ page }) => {
     page.getByRole("heading", { level: 1, name: "Welcome back, dylan" }),
   ).toBeVisible();
   await expect(page.getByText("In November")).toBeVisible();
-  await expect(page.getByText("You haven't added any songs yet.")).toBeVisible();
+  await expect(
+    page.getByText("You haven't added any songs yet."),
+  ).toBeVisible();
 });

@@ -25,15 +25,15 @@ The dev server runs on http://localhost:5173 and proxies `/api` requests to the 
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Start the dev server |
-| `pnpm build` | Production build into `dist/` |
-| `pnpm preview` | Serve the production build locally |
-| `pnpm test` | Unit/component tests in watch mode |
-| `pnpm test:ci` | Unit/component tests once, with a coverage report |
-| `pnpm test:e2e` | Playwright end-to-end tests in UI mode |
-| `pnpm lint` | Type-check (`tsc`) and lint with Biome, auto-fixing what it can |
+| Command         | What it does                                                    |
+| --------------- | --------------------------------------------------------------- |
+| `pnpm dev`      | Start the dev server                                            |
+| `pnpm build`    | Production build into `dist/`                                   |
+| `pnpm preview`  | Serve the production build locally                              |
+| `pnpm test`     | Unit/component tests in watch mode                              |
+| `pnpm test:ci`  | Unit/component tests once, with a coverage report               |
+| `pnpm test:e2e` | Playwright end-to-end tests in UI mode                          |
+| `pnpm lint`     | Type-check (`tsc`) and lint with Biome, auto-fixing what it can |
 
 ## Project layout
 

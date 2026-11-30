@@ -28,13 +28,13 @@ function Dashboard() {
   });
 
   return (
-    <div className="flex flex-col mx-auto w-full max-w-2xl p-4 gap-y-4">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-y-4 p-4">
       <section aria-labelledby="title">
         <div className="flex flex-col gap-y-2">
-          <h1 id="title" className="mt-3 font-bold text-3xl">
+          <h1 id="title" className="mt-3 text-3xl font-bold">
             Welcome back, {user.username}
           </h1>
-          <p className="text-muted text-sm">
+          <p className="text-sm text-muted">
             Track the songs you're learning to play.
           </p>
         </div>
