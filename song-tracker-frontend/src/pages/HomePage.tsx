@@ -31,7 +31,7 @@ function Dashboard() {
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-y-4 p-4">
       <section aria-labelledby="title">
         <div className="flex flex-col gap-y-2">
-          <h1 className="mt-3 text-3xl font-bold"id="title" >
+          <h1 className="mt-3 text-3xl font-bold" id="title">
             Welcome back, {user.username}
           </h1>
           <p className="text-sm text-muted">
@@ -46,7 +46,7 @@ function Dashboard() {
           songCount={dashboardData.songCount}
         />
       </section>
-      <section aria-label="suggestions"className="flex flex-col gap-4" >
+      <section aria-label="suggestions" className="flex flex-col gap-4">
         <Section
           emptyMessage="You haven't practised anything yet."
           title="Continue learning from where you left off"
