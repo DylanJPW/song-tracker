@@ -45,9 +45,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
     };
 
-    window.addEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
+    globalThis.addEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
     return () =>
-      window.removeEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
+      globalThis.removeEventListener(
+        SESSION_EXPIRED_EVENT,
+        handleSessionExpired,
+      );
   }, [logout]);
 
   const value = useMemo(

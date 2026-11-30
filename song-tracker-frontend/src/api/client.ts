@@ -12,7 +12,7 @@ export async function apiClient(endpoint: string, options?: RequestInit) {
   });
 
   if (response.status === 401 && token) {
-    window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+    globalThis.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
   }
 
   return response;

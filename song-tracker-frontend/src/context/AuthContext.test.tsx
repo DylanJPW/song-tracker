@@ -30,7 +30,7 @@ describe("AuthProvider session expiry", () => {
     expect(result.current.isLoggedIn).toBe(true);
 
     act(() => {
-      window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+      globalThis.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
     });
 
     expect(result.current.isLoggedIn).toBe(false);
@@ -46,7 +46,7 @@ describe("AuthProvider session expiry", () => {
     const { unmount } = renderHook(() => useAuth(), { wrapper });
 
     unmount();
-    window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
+    globalThis.dispatchEvent(new Event(SESSION_EXPIRED_EVENT));
 
     expect(toast.info).not.toHaveBeenCalled();
     expect(localStorage.getItem("jwt")).toBe("token-123");
