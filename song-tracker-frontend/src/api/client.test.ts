@@ -34,7 +34,8 @@ describe("apiClient", () => {
 
     await apiClient("/spotify/search?query=maine");
 
-    const [, options] = fetchSpy.mock.calls[0];
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    const options = fetchSpy.mock.calls[0]?.[1];
     expect(options?.headers).not.toHaveProperty("Authorization");
   });
 
