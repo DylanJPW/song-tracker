@@ -5,7 +5,7 @@ const ART_SIZE = 100;
 const DEFAULT_ART_CLASS = "size-25 shrink-0 rounded-sm";
 
 interface AlbumArtProps {
-  album: string;
+  album?: string;
   className?: string;
   imageUrl: string | null;
   size?: number;
@@ -28,9 +28,11 @@ export function AlbumArt({
     );
   }
 
+  const altText = album ? `Album art for ${album}` : "Placeholder album art";
+
   return (
     <img
-      alt={`Album art for ${album}`}
+      alt={altText}
       className={`object-cover ${className}`}
       height={size}
       loading="lazy"

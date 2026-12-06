@@ -6,7 +6,8 @@ import {
   type UserSong,
 } from "@/api/schemas/UserSongSchema";
 import { getUserSongs } from "@/api/userSongs";
-import { UserSongList } from "@/components/songDisplay/UserSongList";
+import { AlbumArt } from "@/components/songDisplay/SongCard";
+import { Link } from "react-router";
 
 function groupByStatus(userSongs: UserSong[]): Record<SongStatus, UserSong[]> {
   const grouped: Record<SongStatus, UserSong[]> = {
@@ -39,22 +40,30 @@ export function MySongsPage() {
   const grouped = groupByStatus(userSongs);
 
   return (
-    <div className="flex flex-col items-center gap-y-8 p-4">
-      {songStatuses.map((status) => (
-        <section className="w-full max-w-2xl" key={status}>
-          <h2 className="mb-2 flex items-baseline gap-x-2 text-lg font-bold">
-            {songStatusLabels[status]}
-            <span className="text-sm font-normal text-slate-400">
-              {grouped[status].length}
-            </span>
-          </h2>
-          {grouped[status].length === 0 ? (
-            <p className="text-sm text-slate-400">Nothing here yet.</p>
-          ) : (
-            <UserSongList userSongs={grouped[status]} />
-          )}
-        </section>
-      ))}
+    <div className="w-full divide-y divide-line border-y border-line">
+      {songStatuses.map((status) => {
+        const firstSongInGroup =
+          grouped[status].length > 0 ? grouped[status][0] : null;
+        return (
+          <Link
+            className="group block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+            to={`/songs/status/${status}`}
+            key={status}
+          >
+            <div className="flex grow flex-row items-center gap-x-3 bg-surface p-3 transition-colors group-hover:bg-surface-hover group-active:bg-surface-hover">
+              <AlbumArt
+                album={firstSongInGroup?.song.album ?? ""}
+                imageUrl={firstSongInGroup?.song.imageUrl ?? null}
+              />
+              <div className="flex min-w-0 grow flex-col gap-y-1">
+                <p className="line-clamp-1 font-medium" title={status}>
+                  {songStatusLabels[status]}
+                </p>
+              </div>
+            </div>
+          </Link>
+        );
+      })}
     </div>
   );
 }

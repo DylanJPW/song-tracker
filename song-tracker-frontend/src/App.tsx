@@ -12,6 +12,7 @@ import { AuthProvider, useAuth } from "./context/AuthContext";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { SearchResultsPage } from "./pages/SearchResultsPage";
+import { SongListPage } from "@/pages/SongListPage";
 
 function renderError({ error }: FallbackProps) {
   return <LoadingOrError error={error} />;
@@ -50,6 +51,7 @@ function AppRoutes() {
           <Route element={<SongDetailsPage />} path="/songs/:spotifyId" />
           <Route element={<ProtectedRoute />}>
             <Route element={<MySongsPage />} path="/songs" />
+            <Route element={<SongListPage />} path={"/songs/status/:status"} />
           </Route>
         </Routes>
       </Suspense>
