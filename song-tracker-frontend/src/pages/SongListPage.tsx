@@ -1,32 +1,47 @@
+import * as v from "valibot";
 import {
   type SongStatus,
   songStatusLabels,
+  SongStatusSchema,
   type UserSong,
 } from "@/api/schemas/UserSongSchema";
 import { UserSongList } from "@/components/songDisplay/UserSongList";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { getUserSongs } from "@/api/userSongs";
-import { useParams } from "react-router";
+import { Navigate, useParams } from "react-router";
+import { Header } from "@/components/Header";
 
 interface SongListByStatusProps {
-  status: SongStatus;
-  songs: UserSong[];
+  userSongs: UserSong[];
 }
 
-function SongListByStatus({ status, songs }: SongListByStatusProps) {
+function SongListByStatus({ userSongs }: SongListByStatusProps) {
   return (
-    <section className="w-full max-w-2xl" key={status}>
-      <h2 className="mb-2 flex items-baseline gap-x-2 text-lg font-bold">
-        {songStatusLabels[status]}
-        <span className="text-sm font-normal text-slate-400">
-          {songs.length}
-        </span>
-      </h2>
-      {songs.length === 0 ? (
+    <div>
+      {userSongs.length === 0 ? (
         <p className="text-sm text-slate-400">Nothing here yet.</p>
       ) : (
-        <UserSongList userSongs={songs} />
+        <UserSongList userSongs={userSongs} />
       )}
+    </div>
+  );
+}
+
+interface SongListContentProps {
+  status: SongStatus;
+}
+
+function SongListContent({ status }: SongListContentProps) {
+  const { data: userSongs } = useSuspenseQuery({
+    queryFn: getUserSongs,
+    queryKey: ["userSongs"],
+    select: (all) => all.filter((s) => s.status === status),
+  });
+
+  return (
+    <section className="w-full max-w-2xl">
+      <Header title={songStatusLabels[status]} showBackButton />
+      <SongListByStatus userSongs={userSongs} />
     </section>
   );
 }
@@ -34,11 +49,9 @@ function SongListByStatus({ status, songs }: SongListByStatusProps) {
 export function SongListPage() {
   const { status } = useParams();
 
-  const { data: userSongs } = useSuspenseQuery({
-    queryFn: getUserSongs,
-    queryKey: ["userSongs"],
-    select: (all) => all.filter((s) => s.status === status),
-  });
+  if (!v.is(SongStatusSchema, status)) {
+    return <Navigate replace to="/songs" />;
+  }
 
-  return <SongListByStatus status={"WANT_TO_LEARN"} songs={userSongs} />;
+  return <SongListContent status={status} />; // status is SongStatus here
 }

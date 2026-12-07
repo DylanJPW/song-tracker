@@ -8,6 +8,7 @@ import {
 import { getUserSongs } from "@/api/userSongs";
 import { AlbumArt } from "@/components/songDisplay/SongCard";
 import { Link } from "react-router";
+import { Header } from "@/components/Header";
 
 function groupByStatus(userSongs: UserSong[]): Record<SongStatus, UserSong[]> {
   const grouped: Record<SongStatus, UserSong[]> = {
@@ -40,30 +41,33 @@ export function MySongsPage() {
   const grouped = groupByStatus(userSongs);
 
   return (
-    <div className="w-full divide-y divide-line border-y border-line">
-      {songStatuses.map((status) => {
-        const firstSongInGroup =
-          grouped[status].length > 0 ? grouped[status][0] : null;
-        return (
-          <Link
-            className="group block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-            to={`/songs/status/${status}`}
-            key={status}
-          >
-            <div className="flex grow flex-row items-center gap-x-3 bg-surface p-3 transition-colors group-hover:bg-surface-hover group-active:bg-surface-hover">
-              <AlbumArt
-                album={firstSongInGroup?.song.album ?? ""}
-                imageUrl={firstSongInGroup?.song.imageUrl ?? null}
-              />
-              <div className="flex min-w-0 grow flex-col gap-y-1">
-                <p className="line-clamp-1 font-medium" title={status}>
-                  {songStatusLabels[status]}
-                </p>
+    <div>
+      <Header title="My Songs" />
+      <div className="w-full divide-y divide-line border-y border-line">
+        {songStatuses.map((status) => {
+          const firstSongInGroup =
+            grouped[status].length > 0 ? grouped[status][0] : null;
+          return (
+            <Link
+              className="group block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+              to={`/songs/status/${status}`}
+              key={status}
+            >
+              <div className="flex grow flex-row items-center gap-x-3 bg-surface p-3 transition-colors group-hover:bg-surface-hover group-active:bg-surface-hover">
+                <AlbumArt
+                  album={firstSongInGroup?.song.album ?? ""}
+                  imageUrl={firstSongInGroup?.song.imageUrl ?? null}
+                />
+                <div className="flex min-w-0 grow flex-col gap-y-1">
+                  <p className="line-clamp-1 font-medium" title={status}>
+                    {songStatusLabels[status]}
+                  </p>
+                </div>
               </div>
-            </div>
-          </Link>
-        );
-      })}
+            </Link>
+          );
+        })}
+      </div>
     </div>
   );
 }
