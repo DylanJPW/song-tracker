@@ -7,6 +7,7 @@ import {
 } from "@/api/schemas/UserSongSchema";
 import { getUserSongs } from "@/api/userSongs";
 import { AlbumArt } from "@/components/songDisplay/SongCard";
+import { StatusDot } from "@/components/songDisplay/StatusDot";
 import { Link } from "react-router";
 import { Header } from "@/components/Header";
 import { Head } from "@/components/Head";
@@ -61,9 +62,12 @@ export function MySongsPage() {
                   imageUrl={firstSongInGroup?.song.imageUrl ?? null}
                 />
                 <div className="flex min-w-0 grow flex-col gap-y-1">
-                  <p className="line-clamp-1 font-medium" title={status}>
-                    {songStatusLabels[status]}
-                  </p>
+                  <div className="flex items-center gap-x-2">
+                    <StatusDot status={status} />
+                    <p className="line-clamp-1 font-medium" title={status}>
+                      {songStatusLabels[status]}
+                    </p>
+                  </div>
                 </div>
               </div>
             </Link>

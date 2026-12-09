@@ -5,6 +5,7 @@ import {
   SongStatusSchema,
   type UserSong,
 } from "@/api/schemas/UserSongSchema";
+import { StatusDot } from "@/components/songDisplay/StatusDot";
 import { UserSongList } from "@/components/songDisplay/UserSongList";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { getUserSongs } from "@/api/userSongs";
@@ -45,7 +46,11 @@ function SongListContent({ status }: SongListContentProps) {
     <div className="mx-auto w-full max-w-2xl">
       <Head title={statusLabel} />
       <section>
-        <Header title={statusLabel} showBackButton />
+        <Header
+          icon={<StatusDot status={status} />}
+          showBackButton
+          title={statusLabel}
+        />
         <SongListByStatus userSongs={userSongs} />
       </section>
     </div>
