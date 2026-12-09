@@ -7,7 +7,7 @@ interface HeaderProps {
 
 export function Header({ title, showBackButton = false }: HeaderProps) {
   return (
-    <header className="w-full py-4">
+    <header className="w-full py-4 md:hidden">
       <div className="grid min-h-10 grid-cols-[1fr_auto_1fr] items-center">
         <div className="justify-self-start">
           {showBackButton && <BackLink />}

@@ -10,6 +10,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { getUserSongs } from "@/api/userSongs";
 import { Navigate, useParams } from "react-router";
 import { Header } from "@/components/Header";
+import { Head } from "@/components/Head";
 
 interface SongListByStatusProps {
   userSongs: UserSong[];
@@ -38,11 +39,16 @@ function SongListContent({ status }: SongListContentProps) {
     select: (all) => all.filter((s) => s.status === status),
   });
 
+  const statusLabel = songStatusLabels[status];
+
   return (
-    <section className="w-full max-w-2xl">
-      <Header title={songStatusLabels[status]} showBackButton />
-      <SongListByStatus userSongs={userSongs} />
-    </section>
+    <div className="mx-auto w-full max-w-2xl">
+      <Head title={statusLabel} />
+      <section>
+        <Header title={statusLabel} showBackButton />
+        <SongListByStatus userSongs={userSongs} />
+      </section>
+    </div>
   );
 }
 
@@ -53,5 +59,5 @@ export function SongListPage() {
     return <Navigate replace to="/songs" />;
   }
 
-  return <SongListContent status={status} />; // status is SongStatus here
+  return <SongListContent status={status} />;
 }

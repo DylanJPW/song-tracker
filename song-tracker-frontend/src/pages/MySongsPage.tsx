@@ -9,6 +9,7 @@ import { getUserSongs } from "@/api/userSongs";
 import { AlbumArt } from "@/components/songDisplay/SongCard";
 import { Link } from "react-router";
 import { Header } from "@/components/Header";
+import { Head } from "@/components/Head";
 
 function groupByStatus(userSongs: UserSong[]): Record<SongStatus, UserSong[]> {
   const grouped: Record<SongStatus, UserSong[]> = {
@@ -41,7 +42,8 @@ export function MySongsPage() {
   const grouped = groupByStatus(userSongs);
 
   return (
-    <div>
+    <div className="mx-auto w-full max-w-2xl">
+      <Head title="My Songs" />
       <Header title="My Songs" />
       <div className="w-full divide-y divide-line border-y border-line">
         {songStatuses.map((status) => {
