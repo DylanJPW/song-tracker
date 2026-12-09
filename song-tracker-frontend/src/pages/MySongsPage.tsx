@@ -1,4 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { FiChevronRight } from "react-icons/fi";
+import { Link } from "react-router";
 import {
   type SongStatus,
   songStatuses,
@@ -6,11 +8,11 @@ import {
   type UserSong,
 } from "@/api/schemas/UserSongSchema";
 import { getUserSongs } from "@/api/userSongs";
-import { AlbumArt } from "@/components/songDisplay/SongCard";
-import { StatusDot } from "@/components/songDisplay/StatusDot";
-import { Link } from "react-router";
-import { Header } from "@/components/Header";
 import { Head } from "@/components/Head";
+import { Header } from "@/components/Header";
+import { CoverMosaic } from "@/components/songDisplay/CoverMosaic";
+import { StatusDot } from "@/components/songDisplay/StatusDot";
+import { formatRelativeDate } from "@/utils/formatRelativeDate";
 
 function groupByStatus(userSongs: UserSong[]): Record<SongStatus, UserSong[]> {
   const grouped: Record<SongStatus, UserSong[]> = {
@@ -24,6 +26,78 @@ function groupByStatus(userSongs: UserSong[]): Record<SongStatus, UserSong[]> {
   }
 
   return grouped;
+}
+
+function latestDate(dates: (Date | null)[]): Date | null {
+  let latest: Date | null = null;
+
+  for (const date of dates) {
+    if (date !== null && (latest === null || date > latest)) {
+      latest = date;
+    }
+  }
+
+  return latest;
+}
+
+function describeActivity(
+  status: SongStatus,
+  userSongs: UserSong[],
+): string | null {
+  if (status === "WANT_TO_LEARN") {
+    const lastAdded = latestDate(userSongs.map((s) => s.dateAdded));
+    return lastAdded ? `last added ${formatRelativeDate(lastAdded)}` : null;
+  }
+
+  const lastPractised = latestDate(userSongs.map((s) => s.lastPractised));
+  if (lastPractised) {
+    return `practised ${formatRelativeDate(lastPractised)}`;
+  }
+
+  return status === "LEARNING" ? "not practised yet" : null;
+}
+
+function describeGroup(status: SongStatus, userSongs: UserSong[]): string {
+  if (userSongs.length === 0) {
+    return "No songs yet";
+  }
+
+  const count = `${userSongs.length} ${userSongs.length === 1 ? "song" : "songs"}`;
+  const activity = describeActivity(status, userSongs);
+
+  return activity ? `${count} · ${activity}` : count;
+}
+
+interface StatusCardProps {
+  status: SongStatus;
+  userSongs: UserSong[];
+}
+
+function StatusCard({ status, userSongs }: StatusCardProps) {
+  return (
+    <Link
+      className="group flex items-center gap-x-3 rounded-lg bg-surface p-3 transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:bg-surface-hover"
+      to={`/songs/status/${status}`}
+    >
+      <CoverMosaic imageUrls={userSongs.map((s) => s.song.imageUrl)} />
+      <div className="flex min-w-0 grow flex-col gap-y-1">
+        <div className="flex items-center gap-x-2">
+          <StatusDot status={status} />
+          <p className="line-clamp-1 font-medium">
+            {songStatusLabels[status]}
+          </p>
+        </div>
+        <p className="line-clamp-1 text-sm text-muted">
+          {describeGroup(status, userSongs)}
+        </p>
+      </div>
+      <FiChevronRight
+        aria-hidden={true}
+        className="shrink-0 text-muted transition-colors group-hover:text-content"
+        size={20}
+      />
+    </Link>
+  );
 }
 
 export function MySongsPage() {
@@ -43,37 +117,16 @@ export function MySongsPage() {
   const grouped = groupByStatus(userSongs);
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div className="mx-auto w-full max-w-2xl px-4 pb-4 md:pt-6">
       <Head title="My Songs" />
       <Header title="My Songs" />
-      <div className="w-full divide-y divide-line border-y border-line">
-        {songStatuses.map((status) => {
-          const firstSongInGroup =
-            grouped[status].length > 0 ? grouped[status][0] : null;
-          return (
-            <Link
-              className="group block focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
-              to={`/songs/status/${status}`}
-              key={status}
-            >
-              <div className="flex grow flex-row items-center gap-x-3 bg-surface p-3 transition-colors group-hover:bg-surface-hover group-active:bg-surface-hover">
-                <AlbumArt
-                  album={firstSongInGroup?.song.album ?? ""}
-                  imageUrl={firstSongInGroup?.song.imageUrl ?? null}
-                />
-                <div className="flex min-w-0 grow flex-col gap-y-1">
-                  <div className="flex items-center gap-x-2">
-                    <StatusDot status={status} />
-                    <p className="line-clamp-1 font-medium" title={status}>
-                      {songStatusLabels[status]}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </Link>
-          );
-        })}
-      </div>
+      <ul className="flex flex-col gap-y-3">
+        {songStatuses.map((status) => (
+          <li key={status}>
+            <StatusCard status={status} userSongs={grouped[status]} />
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
