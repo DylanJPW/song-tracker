@@ -43,7 +43,7 @@ function SongListContent({ status }: SongListContentProps) {
   const statusLabel = songStatusLabels[status];
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div className="mx-auto w-full max-w-2xl px-4 pb-4 md:pt-6">
       <Head title={statusLabel} />
       <section>
         <Header
