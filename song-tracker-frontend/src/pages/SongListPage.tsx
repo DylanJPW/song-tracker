@@ -60,7 +60,7 @@ interface SongListByStatusProps {
 function SongListByStatus({ status, userSongs }: SongListByStatusProps) {
   if (userSongs.length > 0) {
     return (
-      <div className="motion-safe:animate-fade-in-up md:max-w-3xl">
+      <div className="motion-safe:animate-fade-in-up">
         <UserSongList userSongs={userSongs} />
       </div>
     );
@@ -102,7 +102,7 @@ function SongListContent({ status }: SongListContentProps) {
   const statusLabel = songStatusLabels[status];
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pb-4 md:max-w-5xl md:pt-6">
+    <div className="mx-auto w-full max-w-2xl px-4 pb-4 md:max-w-3xl md:pt-6">
       <Head title={statusLabel} />
       <section>
         <Header
