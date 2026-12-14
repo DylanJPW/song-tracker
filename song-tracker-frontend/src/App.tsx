@@ -6,6 +6,7 @@ import { LoadingOrError } from "@/components/LoadingOrError";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { MySongsPage } from "@/pages/MySongsPage";
 import { SongDetailsPage } from "@/pages/SongDetailsPage";
+import { SongListPage } from "@/pages/SongListPage";
 import { Head } from "./components/Head";
 import { Navbar } from "./components/navigation/Navbar";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -50,6 +51,7 @@ function AppRoutes() {
           <Route element={<SongDetailsPage />} path="/songs/:spotifyId" />
           <Route element={<ProtectedRoute />}>
             <Route element={<MySongsPage />} path="/songs" />
+            <Route element={<SongListPage />} path={"/songs/status/:status"} />
           </Route>
         </Routes>
       </Suspense>

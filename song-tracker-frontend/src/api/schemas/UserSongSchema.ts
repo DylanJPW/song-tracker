@@ -3,6 +3,7 @@ import { apiDate, MonthlyPractice } from "@/api/schemas/common";
 import { Song } from "@/api/schemas/SongSchema";
 
 export const songStatuses = ["WANT_TO_LEARN", "LEARNING", "LEARNED"] as const;
+export const SongStatusSchema = v.picklist(songStatuses);
 export type SongStatus = (typeof songStatuses)[number];
 
 export const songStatusLabels: Record<SongStatus, string> = {
@@ -17,7 +18,7 @@ export const UserSong = v.object({
   difficultyRating: v.union([v.number(), v.null()]),
   id: v.number(),
   song: Song,
-  status: v.picklist(songStatuses),
+  status: SongStatusSchema,
   lastPractised: v.union([apiDate, v.null()]),
 });
 export type UserSong = v.InferOutput<typeof UserSong>;

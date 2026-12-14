@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SpotifySong } from "@/api/schemas/SongSchema";
@@ -28,21 +27,6 @@ vi.mock("@/components/songDisplay/SongList", () => ({
 }));
 
 vi.mock("@/components/songDisplay/SearchStates", () => ({
-  EmptyState: ({
-    action,
-    body,
-    title,
-  }: {
-    action?: ReactNode;
-    body: string;
-    title: string;
-  }) => (
-    <div>
-      <p>{title}</p>
-      <p>{body}</p>
-      {action}
-    </div>
-  ),
   SongListSkeleton: () => <p>Loading results</p>,
 }));
 

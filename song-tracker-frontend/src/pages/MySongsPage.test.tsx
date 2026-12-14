@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { Suspense } from "react";
 import { MemoryRouter } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { UserSong } from "@/api/schemas/UserSongSchema";
 import { getUserSongs } from "@/api/userSongs";
 import { buildSong, buildUserSong } from "@/test-fixtures";
@@ -30,29 +30,52 @@ function renderMySongsPage(userSongs: UserSong[]) {
   );
 }
 
-describe("MySongsPage", () => {
-  it("tells the user when they have not saved anything", async () => {
-    renderMySongsPage([]);
+function daysAgo(days: number): Date {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return date;
+}
 
-    expect(await screen.findByText("No songs added")).toBeInTheDocument();
-    expect(screen.queryAllByRole("heading", { level: 2 })).toHaveLength(0);
+async function findStatusCards() {
+  await screen.findByRole("heading", { level: 1, name: "My Songs" });
+  return screen.getAllByRole("link");
+}
+
+describe("MySongsPage", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
   });
 
-  it("renders a section for every status, in learning order", async () => {
+  it("invites the user to search for their first song when they have none", async () => {
+    renderMySongsPage([]);
+
+    expect(await screen.findByText("Start your song list")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Search for songs" }),
+    ).toHaveAttribute("href", "/search");
+  });
+
+  it("keeps the page title when there are no songs", async () => {
+    renderMySongsPage([]);
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "My Songs" }),
+    ).toBeInTheDocument();
+  });
+
+  it("shows a card for every status, in learning order, linking to its list", async () => {
     renderMySongsPage([buildUserSong()]);
 
-    await screen.findByRole("heading", { level: 2, name: /want to learn/iu });
+    const cards = await findStatusCards();
 
-    const headings = screen.getAllByRole("heading", { level: 2 });
-
-    expect(headings.map((heading) => heading.textContent)).toEqual([
-      expect.stringContaining("Want to learn"),
-      expect.stringContaining("Learning"),
-      expect.stringContaining("Learned"),
+    expect(cards.map((card) => card.getAttribute("href"))).toEqual([
+      "/songs/status/WANT_TO_LEARN",
+      "/songs/status/LEARNING",
+      "/songs/status/LEARNED",
     ]);
   });
 
-  it("counts the songs in each section", async () => {
+  it("counts the songs on each card", async () => {
     renderMySongsPage([
       buildUserSong({ id: 10, status: "WANT_TO_LEARN" }),
       buildUserSong({
@@ -60,51 +83,47 @@ describe("MySongsPage", () => {
         song: buildSong({ spotifyId: "spotify-b" }),
         status: "WANT_TO_LEARN",
       }),
-    ]);
-
-    expect(
-      await screen.findByRole("heading", { level: 2, name: /want to learn/iu }),
-    ).toHaveTextContent("2");
-    expect(
-      screen.getByRole("heading", { level: 2, name: /learned/iu }),
-    ).toHaveTextContent("0");
-  });
-
-  it("puts each song under its own status, in section order", async () => {
-    renderMySongsPage([
-      buildUserSong({
-        id: 10,
-        song: buildSong({ title: "Wanted" }),
-        status: "WANT_TO_LEARN",
-      }),
-      buildUserSong({
-        id: 11,
-        song: buildSong({ spotifyId: "spotify-b", title: "In progress" }),
-        status: "LEARNING",
-      }),
       buildUserSong({
         id: 12,
-        song: buildSong({ spotifyId: "spotify-c", title: "Done" }),
-        status: "LEARNED",
+        song: buildSong({ spotifyId: "spotify-c" }),
+        status: "LEARNING",
       }),
     ]);
 
-    await screen.findByRole("heading", { level: 2, name: /want to learn/iu });
+    const [wantToLearn, learning, learned] = await findStatusCards();
 
-    const rows = screen.getAllByRole("listitem");
-
-    expect(rows.map((row) => row.textContent)).toEqual([
-      expect.stringContaining("Wanted"),
-      expect.stringContaining("In progress"),
-      expect.stringContaining("Done"),
-    ]);
+    expect(wantToLearn).toHaveTextContent("2 songs");
+    expect(learning).toHaveTextContent("1 song");
+    expect(learned).toHaveTextContent("No songs yet");
   });
 
-  it("shows an empty message for a status with no songs", async () => {
-    renderMySongsPage([buildUserSong({ status: "LEARNED" })]);
+  it("says when a song was last added to Want to learn", async () => {
+    renderMySongsPage([
+      buildUserSong({ dateAdded: new Date(), status: "WANT_TO_LEARN" }),
+    ]);
 
-    await screen.findByRole("heading", { level: 2, name: /want to learn/iu });
+    const [wantToLearn] = await findStatusCards();
 
-    expect(screen.getAllByText("Nothing here yet.")).toHaveLength(2);
+    expect(wantToLearn).toHaveTextContent("last added today");
+  });
+
+  it("says when a song being learned was last practised", async () => {
+    renderMySongsPage([
+      buildUserSong({ lastPractised: daysAgo(2), status: "LEARNING" }),
+    ]);
+
+    const [, learning] = await findStatusCards();
+
+    expect(learning).toHaveTextContent("practised 2 days ago");
+  });
+
+  it("flags a Learning list where nothing has been practised yet", async () => {
+    renderMySongsPage([
+      buildUserSong({ lastPractised: null, status: "LEARNING" }),
+    ]);
+
+    const [, learning] = await findStatusCards();
+
+    expect(learning).toHaveTextContent("not practised yet");
   });
 });

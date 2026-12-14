@@ -1,6 +1,7 @@
 import { Equaliser } from "@/components/Equaliser";
 import { AuthPanel } from "@/components/forms/AuthPanel";
 import { Head } from "@/components/Head";
+import { staggerStyle } from "@/utils/staggerStyle";
 
 interface Feature {
   title: string;
@@ -42,8 +43,12 @@ export function LandingPage() {
         </div>
 
         <ul className="flex flex-col gap-y-4 md:gap-y-6">
-          {FEATURES.map((feature, _index) => (
-            <li className="motion-safe:animate-fade-in-up" key={feature.title}>
+          {FEATURES.map((feature, index) => (
+            <li
+              className="motion-safe:animate-fade-in-up"
+              key={feature.title}
+              style={staggerStyle(index + 1)}
+            >
               <div className="-mx-2 rounded-lg px-2 py-1 transition-colors hover:bg-slate-800/50">
                 <p className="font-medium">{feature.title}</p>
                 <p className="text-sm text-slate-400">{feature.description}</p>

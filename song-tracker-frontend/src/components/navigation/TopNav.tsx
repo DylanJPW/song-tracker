@@ -4,10 +4,8 @@ import { useAuth } from "@/context/AuthContext";
 import { getNavItems } from "./navItems";
 
 const linkBase = "rounded-md px-3 py-2 font-medium text-sm transition-colors";
-const linkInactive =
-  "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-white";
-const linkActive =
-  "bg-amber-50 text-amber-600 dark:bg-amber-950 dark:text-amber-400";
+const linkInactive = "text-muted hover:bg-surface hover:text-content";
+const linkActive = "bg-accent-soft text-accent";
 
 function linkClassName({ isActive }: { isActive: boolean }) {
   return `${linkBase} ${isActive ? linkActive : linkInactive}`;
@@ -17,7 +15,7 @@ export function TopNav() {
   const { isLoggedIn, logout } = useAuth();
 
   return (
-    <header className="sticky top-0 z-20 hidden border-b border-gray-200 bg-white md:block dark:border-gray-700 dark:bg-gray-900">
+    <header className="sticky top-0 z-20 hidden border-b border-line/40 bg-page md:block">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-x-6 px-4 py-3">
         <Link className="text-lg font-bold" to="/">
           SongTracker

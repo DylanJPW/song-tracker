@@ -7,7 +7,7 @@ interface UserSongListProps {
 
 export function UserSongList({ userSongs }: UserSongListProps) {
   return (
-    <ul className="w-full divide-y divide-line border-y border-line">
+    <ul className="w-full divide-y divide-line/40 overflow-hidden rounded-lg">
       {userSongs.map((userSong) => (
         <li key={userSong.id}>
           <UserSongItem userSong={userSong} />

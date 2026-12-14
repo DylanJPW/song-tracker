@@ -1,5 +1,6 @@
 package com.personalProjects.songTrackerBackend.auth;
 
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -32,6 +33,14 @@ public class SecurityConfig {
             .cors(cors -> {})
             .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
+                        // When a request fails, Spring Boot forwards it internally to /error
+                        // (an ERROR dispatch). That second pass doesn't carry the JWT
+                        // authentication, so without this every error became a 401 and the
+                        // frontend logged the user out. It's safe: an ERROR dispatch only
+                        // happens after the original request has passed security, and a
+                        // request made straight to /error still needs a token.
+                        // See ErrorDispatchIntegrationTest.
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(
                                 "/api",
                                 "/api/users/register",
@@ -64,4 +73,4 @@ public class SecurityConfig {
     ) throws Exception {
         return config.getAuthenticationManager();
     }
-}
+}

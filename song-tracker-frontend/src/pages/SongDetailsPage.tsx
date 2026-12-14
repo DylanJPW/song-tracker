@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { Link, useLocation, useNavigate, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import { toast } from "react-toastify";
 import * as v from "valibot";
 import { SpotifySong } from "@/api/schemas/SongSchema";
@@ -9,40 +9,17 @@ import { getSpotifySong } from "@/api/songs";
 import { getUserSongs, saveUserSong, updateUserSong } from "@/api/userSongs";
 import { Head } from "@/components/Head";
 import { LoadingOrError } from "@/components/LoadingOrError";
+import { BackLink } from "@/components/navigation/BackLink";
 import { AlbumArt } from "@/components/songDisplay/SongCard";
 import { StatusControl } from "@/components/songDisplay/StatusControl";
 import { useAuth } from "@/context/AuthContext";
+import { NO_CAPO_LABEL, needsCapo } from "@/utils/capo";
 
 const DETAIL_ART_SIZE = 100;
 
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
   dateStyle: "medium",
 });
-
-function BackLink() {
-  const navigate = useNavigate();
-
-  if (globalThis.history.length > 1) {
-    return (
-      <button
-        className="cursor-pointer self-start text-sm text-slate-400 hover:text-slate-200"
-        onClick={() => navigate(-1)}
-        type="button"
-      >
-        &larr; Back
-      </button>
-    );
-  }
-
-  return (
-    <Link
-      className="self-start text-sm text-slate-400 hover:text-slate-200"
-      to="/"
-    >
-      &larr; All songs
-    </Link>
-  );
-}
 
 interface DetailRowProps {
   label: string;
@@ -77,7 +54,9 @@ function TrackingDetails({ userSong }: TrackingDetailsProps) {
       )}
       <DetailRow
         label="Capo"
-        value={userSong.capo === null ? "Not set" : `Fret ${userSong.capo}`}
+        value={
+          needsCapo(userSong.capo) ? `Fret ${userSong.capo}` : NO_CAPO_LABEL
+        }
       />
       <DetailRow
         label="Difficulty"
