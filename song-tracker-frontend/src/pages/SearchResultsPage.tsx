@@ -127,7 +127,7 @@ export function SearchResultsPage() {
       <Head
         title={query === "" ? "Search - SongTracker" : `${query} - SongTracker`}
       />
-      <h1 className="mb-4 text-xl font-bold">Search</h1>
+      <h1 className="mb-4 text-xl font-bold md:sr-only">Search</h1>
 
       <SearchBar defaultValue={query} setSearchParams={setSearchParams} />
 

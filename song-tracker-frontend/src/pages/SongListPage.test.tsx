@@ -91,6 +91,14 @@ describe("SongListPage", () => {
     ).toBeInTheDocument();
   });
 
+  it("links up to My Songs rather than back through history", async () => {
+    renderSongListPage("/songs/status/LEARNING");
+
+    expect(
+      await screen.findByRole("link", { name: "Back to My Songs" }),
+    ).toHaveAttribute("href", "/songs");
+  });
+
   it("sends an unknown status back to My Songs", async () => {
     renderSongListPage("/songs/status/NOT_A_STATUS");
 

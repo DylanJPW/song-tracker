@@ -14,8 +14,11 @@ import { EmptyState } from "@/components/EmptyState";
 import { emptyStateActionClass } from "@/components/emptyStateAction";
 import { Head } from "@/components/Head";
 import { Header } from "@/components/Header";
+import type { ParentPage } from "@/components/navigation/BackLink";
 import { StatusDot } from "@/components/songDisplay/StatusDot";
 import { UserSongList } from "@/components/songDisplay/UserSongList";
+
+const MY_SONGS: ParentPage = { label: "My Songs", to: "/songs" };
 
 interface EmptyListContent {
   body: string;
@@ -56,7 +59,11 @@ interface SongListByStatusProps {
 
 function SongListByStatus({ status, userSongs }: SongListByStatusProps) {
   if (userSongs.length > 0) {
-    return <UserSongList userSongs={userSongs} />;
+    return (
+      <div className="md:max-w-3xl">
+        <UserSongList userSongs={userSongs} />
+      </div>
+    );
   }
 
   const {
@@ -95,12 +102,12 @@ function SongListContent({ status }: SongListContentProps) {
   const statusLabel = songStatusLabels[status];
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pb-4 md:pt-6">
+    <div className="mx-auto w-full max-w-2xl px-4 pb-4 md:max-w-5xl md:pt-6">
       <Head title={statusLabel} />
       <section>
         <Header
           icon={<StatusDot status={status} />}
-          showBackButton
+          parent={MY_SONGS}
           title={statusLabel}
         />
         <SongListByStatus status={status} userSongs={userSongs} />

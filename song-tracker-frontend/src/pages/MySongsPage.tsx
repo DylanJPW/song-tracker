@@ -70,6 +70,9 @@ function describeGroup(status: SongStatus, userSongs: UserSong[]): string {
   return activity ? `${count} · ${activity}` : count;
 }
 
+const TILE_COVER_CLASSES =
+  "md:aspect-square md:h-auto md:w-full md:[&>svg]:size-12";
+
 interface StatusCardProps {
   status: SongStatus;
   userSongs: UserSong[];
@@ -78,10 +81,13 @@ interface StatusCardProps {
 function StatusCard({ status, userSongs }: StatusCardProps) {
   return (
     <Link
-      className="group flex items-center gap-x-3 rounded-lg bg-surface p-3 transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:bg-surface-hover"
+      className="group flex items-center gap-x-3 rounded-lg bg-surface p-3 transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:bg-surface-hover md:flex-col md:items-stretch md:gap-y-3"
       to={`/songs/status/${status}`}
     >
-      <CoverMosaic imageUrls={userSongs.map((s) => s.song.imageUrl)} />
+      <CoverMosaic
+        className={TILE_COVER_CLASSES}
+        imageUrls={userSongs.map((s) => s.song.imageUrl)}
+      />
       <div className="flex min-w-0 grow flex-col gap-y-1">
         <div className="flex items-center gap-x-2">
           <StatusDot status={status} />
@@ -95,7 +101,7 @@ function StatusCard({ status, userSongs }: StatusCardProps) {
       </div>
       <FiChevronRight
         aria-hidden={true}
-        className="shrink-0 text-muted transition-colors group-hover:text-content"
+        className="shrink-0 text-muted transition-colors group-hover:text-content md:hidden"
         size={20}
       />
     </Link>
@@ -111,7 +117,7 @@ export function MySongsPage() {
   const grouped = groupByStatus(userSongs);
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 pb-4 md:pt-6">
+    <div className="mx-auto w-full max-w-2xl px-4 pb-4 md:max-w-5xl md:pt-6">
       <Head title="My Songs" />
       <Header title="My Songs" />
       {userSongs.length === 0 ? (
@@ -126,7 +132,7 @@ export function MySongsPage() {
           title="Start your song list"
         />
       ) : (
-        <ul className="flex flex-col gap-y-3">
+        <ul className="flex flex-col gap-y-3 md:grid md:grid-cols-3 md:gap-4">
           {songStatuses.map((status) => (
             <li key={status}>
               <StatusCard status={status} userSongs={grouped[status]} />

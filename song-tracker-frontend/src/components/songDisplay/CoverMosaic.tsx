@@ -10,23 +10,23 @@ const MOSAIC_SLOTS = [
 ] as const;
 
 interface CoverMosaicProps {
+  className?: string;
   imageUrls: (string | null)[];
 }
 
-export function CoverMosaic({ imageUrls }: CoverMosaicProps) {
+export function CoverMosaic({ className = "", imageUrls }: CoverMosaicProps) {
   const covers = [...new Set(imageUrls.filter((url) => url !== null))];
+  const classes = `${MOSAIC_CLASSES} ${className}`;
 
   if (covers.length === 0) {
-    return (
-      <AlbumArt className={MOSAIC_CLASSES} imageUrl={null} size={MOSAIC_SIZE} />
-    );
+    return <AlbumArt className={classes} imageUrl={null} size={MOSAIC_SIZE} />;
   }
 
   if (covers.length < MOSAIC_SLOTS.length) {
     return (
       <img
         alt=""
-        className={`object-cover ${MOSAIC_CLASSES}`}
+        className={`object-cover ${classes}`}
         height={MOSAIC_SIZE}
         loading="lazy"
         src={covers[0]}
@@ -36,7 +36,7 @@ export function CoverMosaic({ imageUrls }: CoverMosaicProps) {
   }
 
   return (
-    <div className={`grid grid-cols-2 gap-px ${MOSAIC_CLASSES}`}>
+    <div className={`grid grid-cols-2 grid-rows-2 gap-px ${classes}`}>
       {MOSAIC_SLOTS.map((slot, index) => (
         <img
           alt=""
