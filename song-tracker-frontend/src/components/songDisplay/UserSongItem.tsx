@@ -3,7 +3,7 @@ import { DifficultyDots } from "@/components/songDisplay/DifficultyDots";
 import { SongCard } from "@/components/songDisplay/SongCard";
 import { SongRowLink } from "@/components/songDisplay/SongRowLink";
 import { statusTheme } from "@/components/songDisplay/statusTheme";
-import { needsCapo, NO_CAPO_LABEL } from "@/utils/capo";
+import { NO_CAPO_LABEL, needsCapo } from "@/utils/capo";
 import { formatRelativeDate } from "@/utils/formatRelativeDate";
 
 interface Activity {
@@ -52,9 +52,9 @@ export function UserSongItem({ userSong }: UserSongItemProps) {
       <SongCard
         album={song.album}
         artist={song.artist}
+        artSize="compact"
         imageUrl={song.imageUrl}
         title={song.title}
-        artSize="compact"
       >
         <div className="flex shrink-0 flex-col items-end gap-y-1 pl-2 text-sm whitespace-nowrap text-muted">
           {activity && (

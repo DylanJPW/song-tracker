@@ -9,11 +9,11 @@ import { getSpotifySong } from "@/api/songs";
 import { getUserSongs, saveUserSong, updateUserSong } from "@/api/userSongs";
 import { Head } from "@/components/Head";
 import { LoadingOrError } from "@/components/LoadingOrError";
+import { BackLink } from "@/components/navigation/BackLink";
 import { AlbumArt } from "@/components/songDisplay/SongCard";
 import { StatusControl } from "@/components/songDisplay/StatusControl";
 import { useAuth } from "@/context/AuthContext";
-import { BackLink } from "@/components/navigation/BackLink";
-import { needsCapo, NO_CAPO_LABEL } from "@/utils/capo";
+import { NO_CAPO_LABEL, needsCapo } from "@/utils/capo";
 
 const DETAIL_ART_SIZE = 100;
 

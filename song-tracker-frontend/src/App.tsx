@@ -6,13 +6,13 @@ import { LoadingOrError } from "@/components/LoadingOrError";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { MySongsPage } from "@/pages/MySongsPage";
 import { SongDetailsPage } from "@/pages/SongDetailsPage";
+import { SongListPage } from "@/pages/SongListPage";
 import { Head } from "./components/Head";
 import { Navbar } from "./components/navigation/Navbar";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { SearchResultsPage } from "./pages/SearchResultsPage";
-import { SongListPage } from "@/pages/SongListPage";
 
 function renderError({ error }: FallbackProps) {
   return <LoadingOrError error={error} />;
