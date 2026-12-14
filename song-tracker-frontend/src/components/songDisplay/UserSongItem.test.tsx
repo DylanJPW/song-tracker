@@ -82,7 +82,9 @@ describe("UserSongItem", () => {
   });
 
   it("shows nothing about practice for a learned song never practised", () => {
-    renderUserSongItem(buildUserSong({ lastPractised: null, status: "LEARNED" }));
+    renderUserSongItem(
+      buildUserSong({ lastPractised: null, status: "LEARNED" }),
+    );
 
     expect(screen.queryByText(/practised/i)).not.toBeInTheDocument();
   });

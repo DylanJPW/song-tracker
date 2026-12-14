@@ -58,7 +58,10 @@ describe("formatRelativeDate", () => {
   it.each([
     ["spring", new Date(2026, 2, 28, 12, 0), new Date(2026, 2, 30, 12, 0)],
     ["autumn", new Date(2026, 9, 24, 12, 0), new Date(2026, 9, 26, 12, 0)],
-  ])("still counts two days across the %s clock change", (_season, date, now) => {
-    expect(formatRelativeDate(date, now)).toBe("2 days ago");
-  });
+  ])(
+    "still counts two days across the %s clock change",
+    (_season, date, now) => {
+      expect(formatRelativeDate(date, now)).toBe("2 days ago");
+    },
+  );
 });

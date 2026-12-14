@@ -92,9 +92,7 @@ function StatusCard({ status, userSongs }: StatusCardProps) {
       <div className="flex min-w-0 grow flex-col gap-y-1">
         <div className="flex items-center gap-x-2">
           <StatusDot status={status} />
-          <p className="line-clamp-1 font-medium">
-            {songStatusLabels[status]}
-          </p>
+          <p className="line-clamp-1 font-medium">{songStatusLabels[status]}</p>
         </div>
         <p className="line-clamp-1 text-sm text-muted">
           {describeGroup(status, userSongs)}
@@ -147,4 +145,4 @@ export function MySongsPage() {
       )}
     </div>
   );
-}
+}

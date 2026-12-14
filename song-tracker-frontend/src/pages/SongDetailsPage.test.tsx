@@ -315,18 +315,18 @@ describe("SongDetailsPage", () => {
       expect(await screen.findByText("Not rated")).toBeInTheDocument();
     });
 
-    it.each([
-      null,
-      0,
-    ])("says no capo is needed when capo is %s, the same as the list", async (capo) => {
-      renderSongDetailsPage({
-        isLoggedIn: true,
-        state: { song: buildSong() },
-        userSongs: [buildUserSong({ capo })],
-      });
+    it.each([null, 0])(
+      "says no capo is needed when capo is %s, the same as the list",
+      async (capo) => {
+        renderSongDetailsPage({
+          isLoggedIn: true,
+          state: { song: buildSong() },
+          userSongs: [buildUserSong({ capo })],
+        });
 
-      expect(await screen.findByText("No capo needed")).toBeInTheDocument();
-    });
+        expect(await screen.findByText("No capo needed")).toBeInTheDocument();
+      },
+    );
 
     it("shows when the song was last practised", async () => {
       const lastPractised = new Date("2026-11-20T12:00:00Z");

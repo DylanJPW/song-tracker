@@ -12,7 +12,7 @@ import { LoadingOrError } from "@/components/LoadingOrError";
 import { AlbumArt } from "@/components/songDisplay/SongCard";
 import { StatusControl } from "@/components/songDisplay/StatusControl";
 import { useAuth } from "@/context/AuthContext";
-import {BackLink} from "@/components/navigation/BackLink";
+import { BackLink } from "@/components/navigation/BackLink";
 import { needsCapo, NO_CAPO_LABEL } from "@/utils/capo";
 
 const DETAIL_ART_SIZE = 100;
@@ -54,7 +54,9 @@ function TrackingDetails({ userSong }: TrackingDetailsProps) {
       )}
       <DetailRow
         label="Capo"
-        value={needsCapo(userSong.capo) ? `Fret ${userSong.capo}` : NO_CAPO_LABEL}
+        value={
+          needsCapo(userSong.capo) ? `Fret ${userSong.capo}` : NO_CAPO_LABEL
+        }
       />
       <DetailRow
         label="Difficulty"
@@ -247,4 +249,4 @@ export function SongDetailsPage() {
   }
 
   return <SongDetails spotifyId={spotifyId} />;
-}
+}

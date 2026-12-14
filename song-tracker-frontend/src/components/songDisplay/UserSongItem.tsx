@@ -17,7 +17,10 @@ function describeActivity({
   status,
 }: UserSong): Activity | null {
   if (status === "WANT_TO_LEARN") {
-    return { highlight: false, label: `Added ${formatRelativeDate(dateAdded)}` };
+    return {
+      highlight: false,
+      label: `Added ${formatRelativeDate(dateAdded)}`,
+    };
   }
 
   if (lastPractised !== null) {
@@ -71,4 +74,4 @@ export function UserSongItem({ userSong }: UserSongItemProps) {
       </SongCard>
     </SongRowLink>
   );
-}
+}
