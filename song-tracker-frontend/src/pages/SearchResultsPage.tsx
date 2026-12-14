@@ -3,12 +3,11 @@ import { FiAlertCircle, FiSearch } from "react-icons/fi";
 import { useSearchParams } from "react-router";
 import type { Song } from "@/api/schemas/SongSchema";
 import { getSearchResults } from "@/api/songs";
+import { EmptyState } from "@/components/EmptyState";
+import { emptyStateActionClass } from "@/components/emptyStateAction";
 import { Head } from "@/components/Head";
 import { SearchBar } from "@/components/search/SearchBar";
-import {
-  EmptyState,
-  SongListSkeleton,
-} from "@/components/songDisplay/SearchStates";
+import { SongListSkeleton } from "@/components/songDisplay/SearchStates";
 import { SongList } from "@/components/songDisplay/SongList";
 
 const FIVE_MINUTES = 5 * 60 * 1000;
@@ -69,7 +68,7 @@ function SearchContent({
       <EmptyState
         action={
           <button
-            className="cursor-pointer rounded-full bg-accent px-4 py-2 text-sm font-medium text-page"
+            className={`cursor-pointer ${emptyStateActionClass}`}
             onClick={onRetry}
             type="button"
           >

@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { FiChevronRight } from "react-icons/fi";
+import { FiChevronRight, FiMusic } from "react-icons/fi";
 import { Link } from "react-router";
 import {
   type SongStatus,
@@ -8,6 +8,8 @@ import {
   type UserSong,
 } from "@/api/schemas/UserSongSchema";
 import { getUserSongs } from "@/api/userSongs";
+import { EmptyState } from "@/components/EmptyState";
+import { emptyStateActionClass } from "@/components/emptyStateAction";
 import { Head } from "@/components/Head";
 import { Header } from "@/components/Header";
 import { CoverMosaic } from "@/components/songDisplay/CoverMosaic";
@@ -106,27 +108,32 @@ export function MySongsPage() {
     queryKey: ["userSongs"],
   });
 
-  if (userSongs.length === 0) {
-    return (
-      <p className="mt-50 flex flex-col items-center text-2xl">
-        No songs added
-      </p>
-    );
-  }
-
   const grouped = groupByStatus(userSongs);
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 pb-4 md:pt-6">
       <Head title="My Songs" />
       <Header title="My Songs" />
-      <ul className="flex flex-col gap-y-3">
-        {songStatuses.map((status) => (
-          <li key={status}>
-            <StatusCard status={status} userSongs={grouped[status]} />
-          </li>
-        ))}
-      </ul>
+      {userSongs.length === 0 ? (
+        <EmptyState
+          action={
+            <Link className={emptyStateActionClass} to="/search">
+              Search for songs
+            </Link>
+          }
+          body="Search for a song you want to learn and add it to your list."
+          icon={<FiMusic />}
+          title="Start your song list"
+        />
+      ) : (
+        <ul className="flex flex-col gap-y-3">
+          {songStatuses.map((status) => (
+            <li key={status}>
+              <StatusCard status={status} userSongs={grouped[status]} />
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

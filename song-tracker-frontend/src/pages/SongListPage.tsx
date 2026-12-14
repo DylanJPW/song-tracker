@@ -1,3 +1,7 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import type { IconType } from "react-icons";
+import { FiAward, FiMusic, FiSearch } from "react-icons/fi";
+import { Link, Navigate, useParams } from "react-router";
 import * as v from "valibot";
 import {
   type SongStatus,
@@ -5,27 +9,75 @@ import {
   SongStatusSchema,
   type UserSong,
 } from "@/api/schemas/UserSongSchema";
+import { getUserSongs } from "@/api/userSongs";
+import { EmptyState } from "@/components/EmptyState";
+import { emptyStateActionClass } from "@/components/emptyStateAction";
+import { Head } from "@/components/Head";
+import { Header } from "@/components/Header";
 import { StatusDot } from "@/components/songDisplay/StatusDot";
 import { UserSongList } from "@/components/songDisplay/UserSongList";
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { getUserSongs } from "@/api/userSongs";
-import { Navigate, useParams } from "react-router";
-import { Header } from "@/components/Header";
-import { Head } from "@/components/Head";
+
+interface EmptyListContent {
+  body: string;
+  icon: IconType;
+  linkLabel: string;
+  linkTo: string;
+  title: string;
+}
+
+const emptyListContent: Record<SongStatus, EmptyListContent> = {
+  LEARNED: {
+    body: "When you can play a song the whole way through, set it to Learned from its page.",
+    icon: FiAward,
+    linkLabel: "Go to Learning",
+    linkTo: "/songs/status/LEARNING",
+    title: "Songs you've learned will show up here",
+  },
+  LEARNING: {
+    body: "Open a song from your Want to Learn list and set it to Learning when you start practising it.",
+    icon: FiMusic,
+    linkLabel: "Go to Want to learn",
+    linkTo: "/songs/status/WANT_TO_LEARN",
+    title: "Pick a song to start learning",
+  },
+  WANT_TO_LEARN: {
+    body: "Search for a song, add it to your list, and set it to Learning when you're ready.",
+    icon: FiSearch,
+    linkLabel: "Search for songs",
+    linkTo: "/search",
+    title: "Find your next song",
+  },
+};
 
 interface SongListByStatusProps {
+  status: SongStatus;
   userSongs: UserSong[];
 }
 
-function SongListByStatus({ userSongs }: SongListByStatusProps) {
+function SongListByStatus({ status, userSongs }: SongListByStatusProps) {
+  if (userSongs.length > 0) {
+    return <UserSongList userSongs={userSongs} />;
+  }
+
+  const {
+    body,
+    icon: Icon,
+    linkLabel,
+    linkTo,
+    title,
+  } = emptyListContent[status];
+
   return (
-    <div>
-      {userSongs.length === 0 ? (
-        <p className="text-sm text-slate-400">Nothing here yet.</p>
-      ) : (
-        <UserSongList userSongs={userSongs} />
-      )}
-    </div>
+    <EmptyState
+      action={
+        <Link className={emptyStateActionClass} to={linkTo}>
+          {linkLabel}
+        </Link>
+      }
+      body={body}
+      icon={<Icon />}
+      title={title}
+    />
   );
 }
 
@@ -51,7 +103,7 @@ function SongListContent({ status }: SongListContentProps) {
           showBackButton
           title={statusLabel}
         />
-        <SongListByStatus userSongs={userSongs} />
+        <SongListByStatus status={status} userSongs={userSongs} />
       </section>
     </div>
   );
