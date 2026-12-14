@@ -60,7 +60,7 @@ interface SongListByStatusProps {
 function SongListByStatus({ status, userSongs }: SongListByStatusProps) {
   if (userSongs.length > 0) {
     return (
-      <div className="md:max-w-3xl">
+      <div className="motion-safe:animate-fade-in-up md:max-w-3xl">
         <UserSongList userSongs={userSongs} />
       </div>
     );

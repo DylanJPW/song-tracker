@@ -15,6 +15,7 @@ import { Header } from "@/components/Header";
 import { CoverMosaic } from "@/components/songDisplay/CoverMosaic";
 import { StatusDot } from "@/components/songDisplay/StatusDot";
 import { formatRelativeDate } from "@/utils/formatRelativeDate";
+import { staggerStyle } from "@/utils/staggerStyle";
 
 function groupByStatus(userSongs: UserSong[]): Record<SongStatus, UserSong[]> {
   const grouped: Record<SongStatus, UserSong[]> = {
@@ -133,8 +134,12 @@ export function MySongsPage() {
         />
       ) : (
         <ul className="flex flex-col gap-y-3 md:grid md:grid-cols-3 md:gap-4">
-          {songStatuses.map((status) => (
-            <li key={status}>
+          {songStatuses.map((status, index) => (
+            <li
+              className="motion-safe:animate-fade-in-up"
+              key={status}
+              style={staggerStyle(index)}
+            >
               <StatusCard status={status} userSongs={grouped[status]} />
             </li>
           ))}
@@ -142,4 +147,4 @@ export function MySongsPage() {
       )}
     </div>
   );
-}
+}

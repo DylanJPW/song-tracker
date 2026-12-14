@@ -305,20 +305,27 @@ describe("SongDetailsPage", () => {
       expect(screen.getByText("4 / 5")).toBeInTheDocument();
     });
 
-    it("shows placeholders rather than blanks for details that are not set", async () => {
+    it("shows a placeholder rather than a blank for an unrated song", async () => {
       renderSongDetailsPage({
         isLoggedIn: true,
         state: { song: buildSong() },
-        userSongs: [
-          buildUserSong({
-            capo: null,
-            difficultyRating: null,
-          }),
-        ],
+        userSongs: [buildUserSong({ difficultyRating: null })],
       });
 
-      expect(await screen.findByText("Not set")).toBeInTheDocument();
-      expect(screen.getByText("Not rated")).toBeInTheDocument();
+      expect(await screen.findByText("Not rated")).toBeInTheDocument();
+    });
+
+    it.each([
+      null,
+      0,
+    ])("says no capo is needed when capo is %s, the same as the list", async (capo) => {
+      renderSongDetailsPage({
+        isLoggedIn: true,
+        state: { song: buildSong() },
+        userSongs: [buildUserSong({ capo })],
+      });
+
+      expect(await screen.findByText("No capo needed")).toBeInTheDocument();
     });
 
     it("shows when the song was last practised", async () => {

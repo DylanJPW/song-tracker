@@ -3,6 +3,7 @@ import { DifficultyDots } from "@/components/songDisplay/DifficultyDots";
 import { SongCard } from "@/components/songDisplay/SongCard";
 import { SongRowLink } from "@/components/songDisplay/SongRowLink";
 import { statusTheme } from "@/components/songDisplay/statusTheme";
+import { needsCapo, NO_CAPO_LABEL } from "@/utils/capo";
 import { formatRelativeDate } from "@/utils/formatRelativeDate";
 
 interface Activity {
@@ -32,7 +33,7 @@ function describeActivity({
 }
 
 function describeCapo(capo: number | null): string {
-  return capo === null || capo === 0 ? "No capo needed" : `Capo ${capo}`;
+  return needsCapo(capo) ? `Capo ${capo}` : NO_CAPO_LABEL;
 }
 
 interface UserSongItemProps {
@@ -70,4 +71,4 @@ export function UserSongItem({ userSong }: UserSongItemProps) {
       </SongCard>
     </SongRowLink>
   );
-}
+}
