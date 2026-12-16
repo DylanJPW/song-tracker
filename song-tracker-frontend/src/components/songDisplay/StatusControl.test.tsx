@@ -1,7 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { songStatuses, songStatusLabels } from "@/api/schemas/UserSongSchema";
 import { StatusControl } from "./StatusControl";
+import { statusTheme } from "./statusTheme";
 
 describe("StatusControl", () => {
   it("offers all three statuses by their labels", () => {
@@ -38,6 +40,29 @@ describe("StatusControl", () => {
       screen.getByRole("button", { name: "Learned", pressed: false }),
     ).toBeInTheDocument();
   });
+
+  it.each(songStatuses)(
+    "colours only the selected option when it is %s",
+    (status) => {
+      render(
+        <StatusControl isPending={false} onChange={vi.fn()} status={status} />,
+      );
+
+      const { tint } = statusTheme[status];
+
+      for (const option of songStatuses) {
+        const button = screen.getByRole("button", {
+          name: songStatusLabels[option],
+        });
+
+        if (option === status) {
+          expect(button).toHaveClass(tint);
+        } else {
+          expect(button).not.toHaveClass(tint);
+        }
+      }
+    },
+  );
 
   it("reports the status that was clicked", async () => {
     const onChange = vi.fn();

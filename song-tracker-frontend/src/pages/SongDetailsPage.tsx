@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { ReactNode } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { toast } from "react-toastify";
 import * as v from "valibot";
@@ -10,69 +9,13 @@ import { getUserSongs, saveUserSong, updateUserSong } from "@/api/userSongs";
 import { Head } from "@/components/Head";
 import { LoadingOrError } from "@/components/LoadingOrError";
 import { BackLink } from "@/components/navigation/BackLink";
-import { AlbumArt } from "@/components/songDisplay/SongCard";
+import { SongHeader } from "@/components/songDetails/SongHeader";
+import { SongInfo } from "@/components/songDetails/SongInfo";
 import { StatusControl } from "@/components/songDisplay/StatusControl";
 import { useAuth } from "@/context/AuthContext";
-import { NO_CAPO_LABEL, needsCapo } from "@/utils/capo";
 
-const DETAIL_ART_SIZE = 100;
-
-const dateFormatter = new Intl.DateTimeFormat(undefined, {
-  dateStyle: "medium",
-});
-
-interface DetailRowProps {
-  label: string;
-  value: ReactNode;
-}
-
-function DetailRow({ label, value }: DetailRowProps) {
-  return (
-    <div className="flex justify-between gap-x-4 border-b border-slate-700 py-2">
-      <dt className="text-slate-400">{label}</dt>
-      <dd className="text-right">{value}</dd>
-    </div>
-  );
-}
-
-interface TrackingDetailsProps {
-  userSong: UserSong | undefined;
-}
-
-function TrackingDetails({ userSong }: TrackingDetailsProps) {
-  if (userSong === undefined) {
-    return null;
-  }
-
-  return (
-    <dl className="w-full text-sm">
-      {userSong.lastPractised && (
-        <DetailRow
-          label="Last Practised"
-          value={dateFormatter.format(userSong.lastPractised)}
-        />
-      )}
-      <DetailRow
-        label="Capo"
-        value={
-          needsCapo(userSong.capo) ? `Fret ${userSong.capo}` : NO_CAPO_LABEL
-        }
-      />
-      <DetailRow
-        label="Difficulty"
-        value={
-          userSong.difficultyRating === null
-            ? "Not rated"
-            : `${userSong.difficultyRating} / 5`
-        }
-      />
-      <DetailRow
-        label="Added"
-        value={dateFormatter.format(userSong.dateAdded)}
-      />
-    </dl>
-  );
-}
+const primaryActionStyles =
+  "flex min-h-12 cursor-pointer items-center justify-center rounded-lg bg-accent px-4 font-medium text-page transition-colors hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60";
 
 type UserSongChanges = Omit<UpdateUserSong, "id">;
 
@@ -83,6 +26,7 @@ type UserSongChangeHandler = <K extends keyof UserSongChanges>(
 
 interface SongActionsProps {
   isLoggedIn: boolean;
+  isLoggingPractice: boolean;
   isSaving: boolean;
   isUpdating: boolean;
   onSave: () => void;
@@ -92,6 +36,7 @@ interface SongActionsProps {
 
 function SongActions({
   isLoggedIn,
+  isLoggingPractice,
   isSaving,
   isUpdating,
   onSave,
@@ -100,19 +45,19 @@ function SongActions({
 }: SongActionsProps) {
   if (userSong !== undefined) {
     return (
-      <div className="flex flex-row justify-between gap-x-4">
+      <div className="flex flex-col gap-y-4">
         <StatusControl
           isPending={isUpdating}
           onChange={(status) => onUserSongChange("status", status)}
           status={userSong.status}
         />
         <button
-          className="cursor-pointer rounded-sm bg-blue-500 p-2 text-center hover:bg-blue-400 disabled:cursor-not-allowed disabled:bg-slate-600"
+          className={primaryActionStyles}
           disabled={isUpdating}
           onClick={() => onUserSongChange("lastPractised", new Date())}
           type="button"
         >
-          {isUpdating ? "Updating..." : "Practised today"}
+          {isLoggingPractice ? "Updating..." : "Practised today"}
         </button>
       </div>
     );
@@ -120,10 +65,7 @@ function SongActions({
 
   if (!isLoggedIn) {
     return (
-      <Link
-        className="rounded-sm bg-blue-500 p-2 text-center hover:bg-blue-400"
-        to="/login"
-      >
+      <Link className={primaryActionStyles} to="/login">
         Log in to save this song
       </Link>
     );
@@ -131,7 +73,7 @@ function SongActions({
 
   return (
     <button
-      className="cursor-pointer rounded-sm bg-blue-500 p-2 text-center hover:bg-blue-400 disabled:cursor-not-allowed disabled:bg-slate-600"
+      className={primaryActionStyles}
       disabled={isSaving}
       onClick={onSave}
       type="button"
@@ -190,6 +132,10 @@ function SongDetails({ spotifyId }: SongDetailsProps) {
     },
   });
 
+  const isLoggingPractice =
+    userSongMutation.isPending &&
+    userSongMutation.variables.lastPractised !== undefined;
+
   const handleUserSongChange: UserSongChangeHandler = (field, value) => {
     if (userSong === undefined) {
       return;
@@ -216,26 +162,23 @@ function SongDetails({ spotifyId }: SongDetailsProps) {
       <Head title={`${song.title} - SongTracker`} />
       <div className="flex w-full max-w-md flex-col gap-y-4">
         <BackLink />
-        <AlbumArt
+        <SongHeader
           album={song.album}
-          className="aspect-square w-full shrink-0 self-center rounded-sm"
+          artist={song.artist}
+          dateAdded={userSong?.dateAdded}
           imageUrl={song.imageUrl}
-          size={DETAIL_ART_SIZE}
+          title={song.title}
         />
-        <div className="flex flex-col gap-y-1">
-          <h1 className="text-xl font-bold">{song.title}</h1>
-          <p className="text-slate-400">{song.album}</p>
-          <p>{song.artist}</p>
-        </div>
         <SongActions
           isLoggedIn={isLoggedIn}
+          isLoggingPractice={isLoggingPractice}
           isSaving={saveMutation.isPending}
           isUpdating={userSongMutation.isPending}
           onSave={() => saveMutation.mutate()}
           onUserSongChange={handleUserSongChange}
           userSong={userSong}
         />
-        <TrackingDetails userSong={userSong} />
+        {userSong && <SongInfo userSong={userSong} />}
       </div>
     </div>
   );
