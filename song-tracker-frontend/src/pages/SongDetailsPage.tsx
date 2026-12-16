@@ -10,16 +10,11 @@ import { getUserSongs, saveUserSong, updateUserSong } from "@/api/userSongs";
 import { Head } from "@/components/Head";
 import { LoadingOrError } from "@/components/LoadingOrError";
 import { BackLink } from "@/components/navigation/BackLink";
-import { AlbumArt } from "@/components/songDisplay/SongCard";
+import { SongHeader } from "@/components/songDetails/SongHeader";
 import { StatusControl } from "@/components/songDisplay/StatusControl";
 import { useAuth } from "@/context/AuthContext";
 import { NO_CAPO_LABEL, needsCapo } from "@/utils/capo";
-
-const DETAIL_ART_SIZE = 100;
-
-const dateFormatter = new Intl.DateTimeFormat(undefined, {
-  dateStyle: "medium",
-});
+import { formatDate } from "@/utils/formatDate";
 
 interface DetailRowProps {
   label: string;
@@ -49,7 +44,7 @@ function TrackingDetails({ userSong }: TrackingDetailsProps) {
       {userSong.lastPractised && (
         <DetailRow
           label="Last Practised"
-          value={dateFormatter.format(userSong.lastPractised)}
+          value={formatDate(userSong.lastPractised)}
         />
       )}
       <DetailRow
@@ -65,10 +60,6 @@ function TrackingDetails({ userSong }: TrackingDetailsProps) {
             ? "Not rated"
             : `${userSong.difficultyRating} / 5`
         }
-      />
-      <DetailRow
-        label="Added"
-        value={dateFormatter.format(userSong.dateAdded)}
       />
     </dl>
   );
@@ -216,17 +207,13 @@ function SongDetails({ spotifyId }: SongDetailsProps) {
       <Head title={`${song.title} - SongTracker`} />
       <div className="flex w-full max-w-md flex-col gap-y-4">
         <BackLink />
-        <AlbumArt
+        <SongHeader
           album={song.album}
-          className="aspect-square w-full shrink-0 self-center rounded-sm"
+          artist={song.artist}
+          dateAdded={userSong?.dateAdded}
           imageUrl={song.imageUrl}
-          size={DETAIL_ART_SIZE}
+          title={song.title}
         />
-        <div className="flex flex-col gap-y-1">
-          <h1 className="text-xl font-bold">{song.title}</h1>
-          <p className="text-slate-400">{song.album}</p>
-          <p>{song.artist}</p>
-        </div>
         <SongActions
           isLoggedIn={isLoggedIn}
           isSaving={saveMutation.isPending}

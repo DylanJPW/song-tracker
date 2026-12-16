@@ -83,7 +83,9 @@ describe("SongDetailsPage", () => {
       expect(
         await screen.findByRole("heading", { level: 1, name: "Song A" }),
       ).toBeInTheDocument();
-      expect(screen.getByText("Album A")).toBeInTheDocument();
+      expect(
+        screen.getByRole("img", { name: "Album art for Album A" }),
+      ).toBeInTheDocument();
       expect(screen.getByText("Artist A")).toBeInTheDocument();
       expect(getSpotifySong).not.toHaveBeenCalled();
     });
@@ -221,6 +223,7 @@ describe("SongDetailsPage", () => {
 
       expect(screen.queryByText("Capo")).not.toBeInTheDocument();
       expect(screen.queryByText("Difficulty")).not.toBeInTheDocument();
+      expect(screen.queryByText(/^Added/u)).not.toBeInTheDocument();
       expect(
         screen.queryByRole("group", { name: "Status" }),
       ).not.toBeInTheDocument();
@@ -327,6 +330,22 @@ describe("SongDetailsPage", () => {
         expect(await screen.findByText("No capo needed")).toBeInTheDocument();
       },
     );
+
+    it("shows when the song was added", async () => {
+      const dateAdded = new Date("2026-11-01T12:00:00Z");
+
+      renderSongDetailsPage({
+        isLoggedIn: true,
+        state: { song: buildSong() },
+        userSongs: [buildUserSong({ dateAdded })],
+      });
+
+      const expected = new Intl.DateTimeFormat(undefined, {
+        dateStyle: "medium",
+      }).format(dateAdded);
+
+      expect(await screen.findByText(`Added ${expected}`)).toBeInTheDocument();
+    });
 
     it("shows when the song was last practised", async () => {
       const lastPractised = new Date("2026-11-20T12:00:00Z");
