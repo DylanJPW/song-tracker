@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { toast } from "react-toastify";
@@ -216,11 +216,14 @@ describe("SongDetailsPage", () => {
       });
     });
 
-    it("shows no tracking details for a song that is not saved", async () => {
+    it("shows no song info for a song that is not saved", async () => {
       renderSongDetailsPage({ isLoggedIn: true, state: { song: buildSong() } });
 
       await screen.findByRole("button", { name: "Want to learn" });
 
+      expect(
+        screen.queryByRole("heading", { name: "Song info" }),
+      ).not.toBeInTheDocument();
       expect(screen.queryByText("Capo")).not.toBeInTheDocument();
       expect(screen.queryByText("Difficulty")).not.toBeInTheDocument();
       expect(screen.queryByText(/^Added/u)).not.toBeInTheDocument();
@@ -296,16 +299,22 @@ describe("SongDetailsPage", () => {
       });
     });
 
-    it("shows the tracking details the list rows cannot fit", async () => {
+    it("groups the song info under its own heading", async () => {
       renderSongDetailsPage({
         isLoggedIn: true,
         state: { song: buildSong() },
         userSongs: [saved],
       });
 
-      expect(await screen.findByText("Capo")).toBeInTheDocument();
-      expect(screen.getByText("Fret 2")).toBeInTheDocument();
-      expect(screen.getByText("4 / 5")).toBeInTheDocument();
+      const songInfo = within(
+        await screen.findByRole("region", { name: "Song info" }),
+      );
+
+      expect(
+        songInfo.getByRole("heading", { level: 2, name: "Song info" }),
+      ).toBeInTheDocument();
+      expect(songInfo.getByText("Fret 2")).toBeInTheDocument();
+      expect(songInfo.getByText("4 / 5")).toBeInTheDocument();
     });
 
     it("shows a placeholder rather than a blank for an unrated song", async () => {
@@ -404,6 +413,46 @@ describe("SongDetailsPage", () => {
         });
       });
       expect(updateUserSong).toHaveBeenCalledTimes(1);
+    });
+
+    it("shows that the practice session is being recorded", async () => {
+      vi.mocked(updateUserSong).mockReturnValue(
+        new Promise<UserSong>(() => undefined),
+      );
+
+      const { user } = renderSongDetailsPage({
+        isLoggedIn: true,
+        state: { song: buildSong() },
+        userSongs: [saved],
+      });
+
+      await user.click(
+        await screen.findByRole("button", { name: "Practised today" }),
+      );
+
+      expect(
+        await screen.findByRole("button", { name: "Updating..." }),
+      ).toBeDisabled();
+    });
+
+    it("keeps the practice button's label while the status is changing", async () => {
+      vi.mocked(updateUserSong).mockReturnValue(
+        new Promise<UserSong>(() => undefined),
+      );
+
+      const { user } = renderSongDetailsPage({
+        isLoggedIn: true,
+        state: { song: buildSong() },
+        userSongs: [saved],
+      });
+
+      await user.click(await screen.findByRole("button", { name: "Learned" }));
+
+      await waitFor(() => {
+        expect(
+          screen.getByRole("button", { name: "Practised today" }),
+        ).toBeDisabled();
+      });
     });
 
     it("confirms the update by naming the song", async () => {
