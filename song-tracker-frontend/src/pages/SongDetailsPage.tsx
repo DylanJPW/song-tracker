@@ -91,14 +91,14 @@ function SongActions({
 }: SongActionsProps) {
   if (userSong !== undefined) {
     return (
-      <div className="flex flex-row justify-between gap-x-4">
+      <div className="flex flex-col gap-y-4">
         <StatusControl
           isPending={isUpdating}
           onChange={(status) => onUserSongChange("status", status)}
           status={userSong.status}
         />
         <button
-          className="cursor-pointer rounded-sm bg-blue-500 p-2 text-center hover:bg-blue-400 disabled:cursor-not-allowed disabled:bg-slate-600"
+          className="min-h-11 cursor-pointer rounded-sm bg-blue-500 p-2 text-center hover:bg-blue-400 disabled:cursor-not-allowed disabled:bg-slate-600"
           disabled={isUpdating}
           onClick={() => onUserSongChange("lastPractised", new Date())}
           type="button"
